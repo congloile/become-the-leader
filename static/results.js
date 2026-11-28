@@ -7,10 +7,11 @@ const indicatorNames = {
     SEC: "Security"
 };
 
-const goals = {
-    ECO: 70,
-    HAP: 80,
-    ENV: 75
+// Match the country-specific victory requirements in game_engine.py.
+const goalsByCountry = {
+    finland: { ECO: 70, HAP: 80, ENV: 75 },
+    newzealand: { ECO: 68, HAP: 75, ENV: 72 },
+    singapore: { ECO: 85, HAP: 70, ENV: 65 }
 };
 
 const limits = {
@@ -53,6 +54,12 @@ async function loadResults() {
 
         const game = data.game;
         const stats = game.indicators;
+        const country = game.country || "finland";
+        const goals = goalsByCountry[country];
+
+        if (!goals) {
+            throw new Error(`Unknown country: ${country}`);
+        }
 
         if (game.status === "playing") {
             window.location.replace("/dashboard");
@@ -81,21 +88,21 @@ async function loadResults() {
         }
 
 
- // Security is a survival requirement, not a victory goal
-const securityLimit = limits[game.difficulty].security;
-const securitySafe = stats.SEC > securityLimit;
+        // Security is a survival requirement, not a victory goal.
+        const securityLimit = limits[game.difficulty].security;
+        const securitySafe = stats.SEC > securityLimit;
 
-const securityHeading = document.createElement("h3");
-securityHeading.className = "security-requirement-title";
-securityHeading.textContent = "Security Requirement";
-goalsContainer.appendChild(securityHeading);
+        const securityHeading = document.createElement("h3");
+        securityHeading.className = "security-requirement-title";
+        securityHeading.textContent = "Security Requirement";
+        goalsContainer.appendChild(securityHeading);
 
-addRow(
-    goalsContainer,
-    `Security > ${securityLimit} (${game.difficulty.toUpperCase()})`,
-    `${stats.SEC} — ${securitySafe ? "SAFE" : "LIMIT REACHED"}`,
-    securitySafe ? "goal-met" : "goal-missed"
-);
+        addRow(
+            goalsContainer,
+            `Security > ${securityLimit} (${game.difficulty.toUpperCase()})`,
+            `${stats.SEC} — ${securitySafe ? "SAFE" : "LIMIT REACHED"}`,
+            securitySafe ? "goal-met" : "goal-missed"
+        );
 
 
         const title = document.getElementById("result-title");
@@ -147,7 +154,7 @@ addRow(
 
             description.textContent =
                 "You survived all 10 rounds, but did not " +
-                "meet all Finland victory goals.";
+                "meet all the victory goals for your country.";
 
             const missed = Object.entries(goals)
                 .filter(([code, target]) => stats[code] < target)

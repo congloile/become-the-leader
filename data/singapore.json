@@ -1,0 +1,673 @@
+[
+  {
+    "id": 1,
+    "title": "Housing Affordability",
+    "description": "Housing remains a central concern in a land-scarce city-state. Singapore must provide affordable homes while managing construction costs, scarce land and environmental pressure.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Expand Affordable HDB Housing with Green Standards",
+        "analysis": {
+          "summary": "Increase affordable HDB housing with stronger energy-efficient design requirements and long-term maintenance standards.",
+          "benefits": [
+            "More affordable homes ease pressure on eligible households.",
+            "Efficient building design lowers long-term energy use."
+          ],
+          "risks": [
+            "New public housing and enhanced standards require substantial upfront funding.",
+            "Construction is constrained by scarce development land."
+          ]
+        },
+        "outcome": {
+          "summary": "More affordable, efficient HDB flats help households while improving long-term building performance. Upfront public investment remains substantial.",
+          "impacts": {
+            "ECO": "Initial housing investment and additional standards absorb public resources, partly offset by construction activity.",
+            "HAP": "More affordable homes improve housing access and reduce pressure on household budgets.",
+            "ENV": "Higher-efficiency buildings modestly lower long-term energy demand despite construction impacts.",
+            "SEC": "Housing standards have no direct strategic-security effect in this scenario."
+          }
+        },
+        "effects": {
+          "ECO": -4,
+          "HAP": 6,
+          "ENV": 2,
+          "SEC": 0
+        }
+      },
+      {
+        "id": "B",
+        "text": "Accelerate Standardised HDB Construction",
+        "analysis": {
+          "summary": "Use standardised building designs and faster procurement to deliver additional HDB homes sooner while retaining Singapore’s baseline building requirements.",
+          "benefits": [
+            "Faster home delivery reduces some waiting times.",
+            "Standardisation supports construction productivity and commercial activity."
+          ],
+          "risks": [
+            "Rapid, material-intensive construction increases embodied emissions.",
+            "Baseline standards deliver fewer additional efficiency improvements than enhanced green designs."
+          ]
+        },
+        "outcome": {
+          "summary": "Standardised projects improve housing supply quickly and generate economic activity, but intensive construction creates a larger environmental footprint than the enhanced-green alternative.",
+          "impacts": {
+            "ECO": "Faster procurement and standardised building raise near-term construction productivity.",
+            "HAP": "Shorter waiting times improve access to housing for some households.",
+            "ENV": "Greater material demand and fewer efficiency upgrades increase the programme’s environmental burden.",
+            "SEC": "The delivery strategy has no direct change to national security."
+          }
+        },
+        "effects": {
+          "ECO": 4,
+          "HAP": 5,
+          "ENV": -4,
+          "SEC": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Foreign Workforce",
+    "description": "Singapore depends on a mix of local and international skills. The government must address workforce needs while ensuring that housing, transport and public services can keep pace.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Targeted Skilled Recruitment and Local Upskilling",
+        "analysis": {
+          "summary": "Fill selected professional skills gaps while financing training, career transitions and progression for resident workers.",
+          "benefits": [
+            "Addresses specialised vacancies and builds domestic capabilities.",
+            "Training supports career progression for resident workers."
+          ],
+          "risks": [
+            "Training takes time and programme costs reduce immediate economic returns.",
+            "Some vacancies remain unfilled during the skills transition."
+          ]
+        },
+        "outcome": {
+          "summary": "Targeted recruitment and training gradually build workforce capacity. The immediate net economic gain is modest because the government invests in skill development now.",
+          "impacts": {
+            "ECO": "Higher skill availability helps productivity, but upfront training costs limit the near-term gain.",
+            "HAP": "Better training pathways and career opportunities modestly improve wellbeing.",
+            "ENV": "Recruitment is assumed to be coordinated with supporting capacity, so no material direct environmental effect is assigned.",
+            "SEC": "Workforce recruitment and training do not directly change national security."
+          }
+        },
+        "effects": {
+          "ECO": 1,
+          "HAP": 2,
+          "ENV": 0,
+          "SEC": 0
+        }
+      },
+      {
+        "id": "B",
+        "text": "Accelerate Hiring in High-Growth Industries",
+        "analysis": {
+          "summary": "Allow firms in fast-growing sectors to recruit rapidly while housing, transport and municipal-service expansion follows in stages.",
+          "benefits": [
+            "Fills vacancies quickly and increases short-term economic output.",
+            "Faster staffing can attract time-sensitive private investment."
+          ],
+          "risks": [
+            "Infrastructure may temporarily lag behind rising employment and commuter demand.",
+            "Extra transport, energy and waste demand create environmental pressure during the transition."
+          ]
+        },
+        "outcome": {
+          "summary": "Accelerated recruitment drives stronger short-term production. Because urban services expand in phases, temporary congestion and resource demand create social and environmental costs; the effects are not attributed to workers’ nationality.",
+          "impacts": {
+            "ECO": "Rapid staffing and industry expansion increase productive capacity quickly.",
+            "HAP": "Temporary congestion and housing pressure reduce everyday convenience for some residents.",
+            "ENV": "Higher transport and resource use before infrastructure catches up adds environmental pressure.",
+            "SEC": "The hiring programme does not directly affect strategic security."
+          }
+        },
+        "effects": {
+          "ECO": 8,
+          "HAP": -3,
+          "ENV": -2,
+          "SEC": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Water Security",
+    "description": "Singapore already maintains a diversified water system through its Four National Taps. Future demand growth requires a decision on expanding recycled-water capacity and maintaining long-term resilience.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Expand NEWater and Industrial Water Recycling",
+        "analysis": {
+          "summary": "Bring forward a significant but staged expansion of reclaimed-water treatment, industrial reuse and efficient distribution.",
+          "benefits": [
+            "Increases diversified water capacity ahead of future demand.",
+            "Water reuse reduces pressure on raw-water resources and strengthens supply resilience."
+          ],
+          "risks": [
+            "Treatment and distribution require upfront capital and ongoing electricity.",
+            "Efficiency benefits depend on reliable operations and energy management."
+          ]
+        },
+        "outcome": {
+          "summary": "Expanded reclaimed-water capacity strengthens water resilience and resource efficiency. Capital spending and electricity consumption partially offset its benefits.",
+          "impacts": {
+            "ECO": "New treatment capacity and industrial recycling require meaningful upfront investment.",
+            "HAP": "Greater long-term water-supply confidence provides modest household reassurance.",
+            "ENV": "Industrial reuse lowers raw-water demand; electricity use limits but does not erase the net environmental gain.",
+            "SEC": "Additional independent water capacity improves resilience to an unusual supply or demand disruption."
+          }
+        },
+        "effects": {
+          "ECO": -6,
+          "HAP": 2,
+          "ENV": 5,
+          "SEC": 6
+        }
+      },
+      {
+        "id": "B",
+        "text": "Optimise Existing Water Assets and Phase Capacity Expansion",
+        "analysis": {
+          "summary": "Improve performance of existing water infrastructure while spreading future plant construction over a longer investment schedule.",
+          "benefits": [
+            "Limits immediate capital outlays and frees resources for other priorities.",
+            "Current water supply continues without a simulated short-term service reduction."
+          ],
+          "risks": [
+            "Reserve capacity grows more slowly than under the accelerated programme.",
+            "An unexpected demand or supply shock could arrive before later projects are commissioned."
+          ]
+        },
+        "outcome": {
+          "summary": "Singapore keeps its current water service running and gains fiscal flexibility through phased construction. However, the system gains additional reserve capacity more slowly.",
+          "impacts": {
+            "ECO": "Phased investment lowers immediate public capital demands.",
+            "HAP": "Existing water service is maintained; no significant immediate wellbeing change is modeled.",
+            "ENV": "Current treatment and water efficiency remain broadly unchanged.",
+            "SEC": "Slower growth in future water reserves modestly reduces resilience against exceptional disruptions."
+          }
+        },
+        "effects": {
+          "ECO": 5,
+          "HAP": 0,
+          "ENV": 0,
+          "SEC": -4
+        }
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Global Trade Dependence",
+    "description": "As a global trade hub, Singapore relies on dependable shipping routes and overseas suppliers. Government policy must weigh lower costs against resilience to external disruptions.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Diversify Trade Routes and Critical Suppliers",
+        "analysis": {
+          "summary": "Build additional sourcing relationships and transport contingencies for strategically important imports.",
+          "benefits": [
+            "Reduces exposure to failure of a single critical supplier or sea route.",
+            "Improves continuity for essential goods and commercial operations."
+          ],
+          "risks": [
+            "Some alternative procurement routes cost more initially.",
+            "A portion of those higher costs may reach consumers before efficiency improves."
+          ]
+        },
+        "outcome": {
+          "summary": "A broader sourcing network improves supply continuity. Businesses gain resilience, though switching costs create a small near-term consumer burden.",
+          "impacts": {
+            "ECO": "Improved continuity supports production, offsetting part of the cost of diversification.",
+            "HAP": "Slightly higher transitional prices reduce near-term household purchasing power.",
+            "ENV": "Without specified transport patterns, the net environmental change is treated as zero.",
+            "SEC": "Multiple supply routes reduce exposure to a disruption at a critical chokepoint."
+          }
+        },
+        "effects": {
+          "ECO": 1,
+          "HAP": -1,
+          "ENV": 0,
+          "SEC": 4
+        }
+      },
+      {
+        "id": "B",
+        "text": "Negotiate Low-Cost Long-Term Supply Partnerships",
+        "analysis": {
+          "summary": "Concentrate selected high-volume procurement contracts with established overseas partners to secure favourable prices and stable delivery terms.",
+          "benefits": [
+            "Bulk procurement and predictable terms lower business costs.",
+            "Some purchasing savings can support consumer prices."
+          ],
+          "risks": [
+            "Fewer alternative suppliers could constrain rapid substitution during an unexpected disruption.",
+            "Dependence on a narrower set of critical contracts creates strategic exposure."
+          ]
+        },
+        "outcome": {
+          "summary": "Long-term supply partnerships deliver cost savings and near-term competitiveness. The drawback is less flexibility if an important supplier or shipping corridor is disrupted.",
+          "impacts": {
+            "ECO": "Predictable high-volume contracts lower import and commercial costs.",
+            "HAP": "Some reduced prices modestly improve household purchasing power.",
+            "ENV": "Contract concentration alone has no assumed environmental effect.",
+            "SEC": "Fewer alternatives increase vulnerability to a major external supply interruption."
+          }
+        },
+        "effects": {
+          "ECO": 7,
+          "HAP": 1,
+          "ENV": 0,
+          "SEC": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Ageing Population",
+    "description": "A growing older population raises demand for care services and makes maintaining labour-force participation increasingly important. Leaders must balance social support with economic sustainability.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Expand Community Elderly Care Facilities",
+        "analysis": {
+          "summary": "Build additional neighbourhood elderly-care centres, hire care teams and strengthen support for family caregivers as the population ages.",
+          "benefits": [
+            "More local care facilities and staff improve access to support for older residents.",
+            "Better care availability reduces pressure on family caregivers and can reduce social isolation."
+          ],
+          "risks": [
+            "Building and operating centres requires land, construction funding and continued staffing.",
+            "Construction uses materials and energy, creating a modest environmental footprint even with efficient design."
+          ]
+        },
+        "outcome": {
+          "summary": "Additional community care centres and staff improve access and substantially reduce pressure on older people and their families. New construction and operating budgets create economic costs and a small environmental impact.",
+          "impacts": {
+            "ECO": "Construction, maintenance and additional care staff require significant near-term public funding.",
+            "HAP": "More accessible care facilities and family support improve wellbeing for older residents and caregivers.",
+            "ENV": "Constructing new care buildings uses land, materials and energy, producing a small net environmental cost.",
+            "SEC": "Expanding community care has no direct effect on maritime or national security in this scenario."
+          }
+        },
+        "effects": {
+          "ECO": -4,
+          "HAP": 7,
+          "ENV": -1,
+          "SEC": 0
+        }
+      },
+      {
+        "id": "B",
+        "text": "Support Voluntary Senior Employment and Retraining",
+        "analysis": {
+          "summary": "Support voluntary flexible employment and retraining for older residents who want to work, while maintaining existing care services.",
+          "benefits": [
+            "Retains experience and supports labour-force participation.",
+            "Voluntary flexible work can provide income and social connection."
+          ],
+          "risks": [
+            "The approach does not substitute for adequate care for people unable to work.",
+            "Employers and training providers must adapt work arrangements."
+          ]
+        },
+        "outcome": {
+          "summary": "Optional senior employment retains skills and modestly benefits participating workers. It is less costly than expanding care services but does not meet every older person’s needs.",
+          "impacts": {
+            "ECO": "Additional voluntary work participation improves productive capacity modestly.",
+            "HAP": "Flexible work, income and social connections improve wellbeing for willing older workers, though not everyone can participate.",
+            "ENV": "No substantial direct environmental effect is assigned.",
+            "SEC": "Strategic security is unchanged."
+          }
+        },
+        "effects": {
+          "ECO": 1,
+          "HAP": 3,
+          "ENV": 0,
+          "SEC": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Land Scarcity",
+    "description": "Limited land forces Singapore to choose how to accommodate development while protecting green corridors, biodiversity and liveable urban spaces.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Develop Mixed-Use Districts on Selected New Sites",
+        "analysis": {
+          "summary": "Build well-connected high-density housing and business districts on selected new development sites to create usable space quickly.",
+          "benefits": [
+            "Adds homes, jobs and productive floor space sooner.",
+            "Mixed-use planning can improve access to daily services."
+          ],
+          "risks": [
+            "Some remaining open sites and habitat connections are converted.",
+            "New construction requires materials and creates emissions even with design safeguards."
+          ]
+        },
+        "outcome": {
+          "summary": "New mixed-use districts increase economic capacity and convenience. Selective conversion of open land nevertheless imposes an environmental cost.",
+          "impacts": {
+            "ECO": "New residential and commercial capacity boosts near-term activity.",
+            "HAP": "Improved access to homes, jobs and services raises liveability modestly.",
+            "ENV": "Loss of some open land and construction emissions reduce environmental quality.",
+            "SEC": "This land-development decision has no direct strategic security impact."
+          }
+        },
+        "effects": {
+          "ECO": 5,
+          "HAP": 3,
+          "ENV": -4,
+          "SEC": 0
+        }
+      },
+      {
+        "id": "B",
+        "text": "Redevelop Existing Districts and Protect Green Corridors",
+        "analysis": {
+          "summary": "Renew developed land, reuse buildings where feasible and protect remaining green corridors through coordinated urban planning.",
+          "benefits": [
+            "Preserves more undeveloped land and ecological connections.",
+            "Greener and better-designed neighbourhoods improve urban living conditions."
+          ],
+          "risks": [
+            "Complex redevelopment and temporary relocation raise short-term costs.",
+            "Phased renewal can deliver some additional space more slowly than new-site development."
+          ]
+        },
+        "outcome": {
+          "summary": "Reusing existing districts protects green corridors and improves neighbourhood quality, but the programme requires more complex and costly planning.",
+          "impacts": {
+            "ECO": "Redevelopment, coordination and temporary disruption create significant upfront costs.",
+            "HAP": "Improved local amenities and greenery moderately benefit residents.",
+            "ENV": "Reduced loss of open land, better habitats and green connections improve environmental performance.",
+            "SEC": "Land renewal does not directly change national security in this model."
+          }
+        },
+        "effects": {
+          "ECO": -5,
+          "HAP": 4,
+          "ENV": 7,
+          "SEC": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Balancing US–China Relations",
+    "description": "Singapore relies on open sea lanes and stable relations with both the United States and China. The US is a longstanding security partner, while China is a major regional economic power and trade partner. As competition grows in the Indo-Pacific, Singapore must choose where to invest additional diplomatic and strategic resources without taking sides in territorial disputes.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Expand Maritime Security Cooperation with the US",
+        "analysis": {
+          "summary": "Deepen maritime domain awareness, training and contingency coordination with the United States, while retaining trade ties with China and working through ASEAN.",
+          "benefits": [
+            "Improves maritime monitoring and preparedness for shipping disruptions.",
+            "Strengthens operational cooperation with an established defence partner without requiring a military alliance."
+          ],
+          "risks": [
+            "Training, monitoring and contingency arrangements require significant public resources.",
+            "Closer visible security cooperation must be managed diplomatically to avoid perceptions that Singapore is abandoning strategic autonomy."
+          ]
+        },
+        "outcome": {
+          "summary": "Singapore expands practical maritime cooperation with the US while maintaining relations with China and ASEAN partners. Maritime preparedness improves, but the programme requires resources and careful diplomatic management.",
+          "impacts": {
+            "ECO": "Maritime training, surveillance coordination and preparedness programmes require near-term spending.",
+            "HAP": "Greater confidence in the protection of trade routes provides a small wellbeing benefit.",
+            "ENV": "The scenario assumes no material net environmental change from the cooperation programme.",
+            "SEC": "Better maritime information sharing and contingency readiness strengthen Singapore’s ability to respond to shipping disruptions."
+          }
+        },
+        "effects": {
+          "ECO": -4,
+          "HAP": 1,
+          "ENV": 0,
+          "SEC": 7
+        }
+      },
+      {
+        "id": "B",
+        "text": "Deepen China Trade Ties and ASEAN Economic Diplomacy",
+        "analysis": {
+          "summary": "Invest additional effort in commercial ties with China and ASEAN-led economic cooperation, maintaining existing US defence arrangements but not expanding maritime readiness programmes this round.",
+          "benefits": [
+            "Creates trade, investment and logistics opportunities with a major regional economy.",
+            "Supports ASEAN engagement and a diversified diplomatic approach rather than choosing a geopolitical camp."
+          ],
+          "risks": [
+            "A stronger economic focus can increase exposure to regional trade tensions if new deals are insufficiently diversified.",
+            "Without further maritime contingency investment, readiness against sudden route disruption improves more slowly."
+          ]
+        },
+        "outcome": {
+          "summary": "Singapore builds commercial opportunities with China and reinforces ASEAN economic diplomacy while preserving its existing security relationship with the US. The economic gain comes with less additional maritime crisis preparedness.",
+          "impacts": {
+            "ECO": "Expanded investment and commercial partnerships provide a meaningful near-term economic benefit.",
+            "HAP": "New trade opportunities and stronger commercial expectations provide a modest confidence benefit.",
+            "ENV": "The scenario does not assign a specific net environmental effect to the diplomatic focus.",
+            "SEC": "Existing security ties remain intact, but postponing extra maritime preparedness modestly reduces resilience relative to the competing policy."
+          }
+        },
+        "effects": {
+          "ECO": 5,
+          "HAP": 1,
+          "ENV": 0,
+          "SEC": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Cost of Living",
+    "description": "Households face pressure from the prices of essential goods and services. Singapore must decide between targeted immediate relief and longer-run measures to improve market productivity.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Targeted Household and Transport Subsidies",
+        "analysis": {
+          "summary": "Offer temporary, carefully targeted support for essential household costs and public transport.",
+          "benefits": [
+            "Direct financial relief helps the households most affected by rising costs.",
+            "Targeted assistance quickly reduces economic stress."
+          ],
+          "risks": [
+            "The programme requires fiscal resources and careful eligibility decisions.",
+            "Temporary support does not resolve all structural sources of high prices."
+          ]
+        },
+        "outcome": {
+          "summary": "Households receive prompt relief, improving wellbeing, while the government absorbs a meaningful short-term fiscal cost.",
+          "impacts": {
+            "ECO": "Transfers and subsidies use public financial resources now.",
+            "HAP": "Reduced essential living costs improve household wellbeing significantly.",
+            "ENV": "Without a modeled shift in transport use, no direct environmental impact is assigned.",
+            "SEC": "The support package does not directly change national security."
+          }
+        },
+        "effects": {
+          "ECO": -4,
+          "HAP": 6,
+          "ENV": 0,
+          "SEC": 0
+        }
+      },
+      {
+        "id": "B",
+        "text": "Competition and Productivity Reforms",
+        "analysis": {
+          "summary": "Improve efficiency and market competition in essential consumer services and supply chains to ease prices gradually.",
+          "benefits": [
+            "Longer-term efficiency supports economic productivity.",
+            "Competition can contribute to more affordable consumer services."
+          ],
+          "risks": [
+            "Consumers may wait longer to feel the benefit than with direct subsidies.",
+            "Businesses face adaptation and implementation costs."
+          ]
+        },
+        "outcome": {
+          "summary": "Market and productivity reforms moderately support the economy and provide small, slower improvements in affordability.",
+          "impacts": {
+            "ECO": "Higher efficiency supports productive capacity.",
+            "HAP": "Gradual affordability improvements yield a modest short-term wellbeing benefit.",
+            "ENV": "No specified environmental improvement is attributed to the reforms.",
+            "SEC": "The policy does not directly alter strategic security."
+          }
+        },
+        "effects": {
+          "ECO": 2,
+          "HAP": 1,
+          "ENV": 0,
+          "SEC": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Energy Security",
+    "description": "Singapore generates most of its electricity from imported natural gas. The country must improve supply resilience while managing power costs and the transition to lower-carbon energy.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Accelerate Cross-Border Low-Carbon Electricity Imports",
+        "analysis": {
+          "summary": "Bring forward regional low-carbon electricity imports and interconnector investment, with domestic backup expanded on a slower schedule.",
+          "benefits": [
+            "Reduces the emissions intensity of electricity more quickly.",
+            "A wider mix of generation sources supports the long-term energy transition."
+          ],
+          "risks": [
+            "Cross-border grid and electricity supply agreements require substantial investment.",
+            "Import reliance may grow faster than contingency capacity, creating short-term vulnerability if connections fail."
+          ]
+        },
+        "outcome": {
+          "summary": "Regional low-carbon imports substantially improve environmental performance and diversify generation technologies. Upfront costs and slower growth of domestic backup create a temporary security trade-off.",
+          "impacts": {
+            "ECO": "Interconnectors and import arrangements require substantial early investment.",
+            "HAP": "Prospects for cleaner energy offer a small wellbeing benefit, though price savings are not immediate.",
+            "ENV": "Lower-carbon imported electricity significantly reduces simulated generation-related emissions.",
+            "SEC": "Cross-border electricity dependence expands before sufficient alternative backup is commissioned, temporarily increasing exposure to regional disruptions."
+          }
+        },
+        "effects": {
+          "ECO": -5,
+          "HAP": 1,
+          "ENV": 8,
+          "SEC": -4
+        }
+      },
+      {
+        "id": "B",
+        "text": "Improve Gas-Fired Power Efficiency and Build LNG Reserves",
+        "analysis": {
+          "summary": "Upgrade efficient domestic gas-fired generation and maintain a diversified portfolio of imported LNG with larger reserve arrangements.",
+          "benefits": [
+            "Reliable, dispatchable generation and LNG reserves strengthen electricity continuity.",
+            "Existing gas infrastructure and improved efficiency help contain near-term electricity costs."
+          ],
+          "risks": [
+            "Continued natural gas use slows the reduction of carbon emissions.",
+            "Reserves and gas facilities need funding and remain exposed to global fuel markets."
+          ]
+        },
+        "outcome": {
+          "summary": "Modern gas generation and LNG reserves improve operational reliability and near-term affordability. The continuing use of fossil gas imposes a modest environmental cost compared with faster low-carbon imports.",
+          "impacts": {
+            "ECO": "Using proven generation assets and improved fuel efficiency supports near-term competitiveness despite reserve costs.",
+            "HAP": "More predictable power supply and prices improve household confidence modestly.",
+            "ENV": "Gas remains a fossil fuel; prolonged reliance slows progress towards lower-emission electricity.",
+            "SEC": "Improved dispatchable capacity and diversified LNG reserves reduce the risk of an immediate electricity shortage."
+          }
+        },
+        "effects": {
+          "ECO": 4,
+          "HAP": 2,
+          "ENV": -2,
+          "SEC": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Economic Growth vs Quality of Life",
+    "description": "Singapore faces a final strategic choice: accelerate resource-intensive business expansion or redirect investment towards cleaner industries, healthier neighbourhoods and long-term liveability.",
+    "choices": [
+      {
+        "id": "A",
+        "text": "Accelerate Data Centres and Advanced Manufacturing",
+        "analysis": {
+          "summary": "Prioritise capacity growth in digital and advanced industrial sectors ahead of some infrastructure and liveability upgrades.",
+          "benefits": [
+            "Rapid investment and productive capacity strengthen economic output.",
+            "Industry expansion supports high-value employment and the technology sector."
+          ],
+          "risks": [
+            "Power, cooling and land demand may rise faster than infrastructure improvements.",
+            "Construction activity and urban disruption may reduce local liveability."
+          ]
+        },
+        "outcome": {
+          "summary": "Singapore achieves strong near-term economic expansion, but high electricity and land use create environmental pressure and construction disruption reduces wellbeing for some residents.",
+          "impacts": {
+            "ECO": "More productive facilities and higher business investment support growth.",
+            "HAP": "Construction disruption and resource pressure reduce perceived neighbourhood liveability.",
+            "ENV": "Additional energy, water and material use increase environmental pressure without simultaneous clean infrastructure.",
+            "SEC": "No direct strategic-security impact is modeled for this investment choice."
+          }
+        },
+        "effects": {
+          "ECO": 7,
+          "HAP": -3,
+          "ENV": -4,
+          "SEC": 0
+        }
+      },
+      {
+        "id": "B",
+        "text": "Green Industry and Liveability Programme",
+        "analysis": {
+          "summary": "Coordinate industrial efficiency upgrades with cleaner buildings, green mobility and healthier urban neighbourhoods.",
+          "benefits": [
+            "Improves environmental performance and resource efficiency.",
+            "More liveable neighbourhoods enhance residents’ wellbeing."
+          ],
+          "risks": [
+            "Cross-sector upgrades involve meaningful public and private investment.",
+            "Projects require coordination and may take time to deliver benefits."
+          ]
+        },
+        "outcome": {
+          "summary": "Singapore invests in cleaner industry and urban liveability. The programme delivers environmental and social gains while consuming economic resources in the short term.",
+          "impacts": {
+            "ECO": "Energy-efficient retrofits, transport and environmental infrastructure require near-term capital spending.",
+            "HAP": "Greener, healthier neighbourhoods and better mobility improve quality of life.",
+            "ENV": "Coordinated efficiency upgrades and cleaner infrastructure substantially improve environmental performance.",
+            "SEC": "No material direct security effect is assumed for this programme."
+          }
+        },
+        "effects": {
+          "ECO": -5,
+          "HAP": 5,
+          "ENV": 7,
+          "SEC": 0
+        }
+      }
+    ]
+  }
+]
+

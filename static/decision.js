@@ -10,6 +10,35 @@ const difficultyRules = {
     hard: { limit: 30, secLimit: 50 }
 };
 
+// Display-only victory requirements; keep these in sync with COUNTRY_CONFIGS
+// in game_engine.py when changing a country's winning conditions.
+const countryVictoryGoals = {
+    finland:    { ECO: 70, HAP: 80, ENV: 75 },
+    newzealand: { ECO: 68, HAP: 75, ENV: 72 },
+    singapore:  { ECO: 85, HAP: 70, ENV: 65 }
+};
+
+function renderVictoryGoals(game) {
+    // Older saved games may not contain a country field.
+    const country = game.country || "finland";
+    const goals = countryVictoryGoals[country];
+
+    if (!goals) {
+        throw new Error(`Victory goals not configured for ${country}`);
+    }
+
+    const labels = { ECO: "Economy", HAP: "Happiness", ENV: "Environment" };
+
+    for (const code of ["ECO", "HAP", "ENV"]) {
+        const key = code.toLowerCase();
+        document.getElementById(`goal-label-${key}`).textContent =
+            `${labels[code]} ≥ ${goals[code]}`;
+        document.getElementById(`goal-${key}`).textContent =
+            `${game.indicators[code]} / ${goals[code]}`;
+    }
+}
+
+
 let currentRound = null;
 let decisionSubmitted = false;
 let selectedChoiceId = null;
@@ -283,15 +312,8 @@ async function loadDecision() {
 
         renderIndicators(game);
 
-        // Display current progress towards victory goals
-        document.getElementById("goal-eco").textContent =
-            `${game.indicators.ECO} / 70`;
-
-        document.getElementById("goal-hap").textContent =
-            `${game.indicators.HAP} / 80`;
-
-        document.getElementById("goal-env").textContent =
-            `${game.indicators.ENV} / 75`;
+        // Show the goals for the country selected at game start.
+        renderVictoryGoals(game);
 
         const rules = difficultyRules[game.difficulty];
 

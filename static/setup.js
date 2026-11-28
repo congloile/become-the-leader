@@ -8,8 +8,8 @@ const difficultyInputs = document.querySelectorAll(
     'input[name="difficulty"]'
 );
 
-// Country cards must have data-country="finland" or data-country="newzealand".
-// Singapore remains unavailable until its scenarios are ready.
+// Country cards must have matching data-country values.
+// All three countries are playable.
 const countryCards = document.querySelectorAll(
     ".country-card[data-country]:not(.unavailable)"
 );
@@ -23,7 +23,12 @@ const countryDetails = {
     newzealand: {
         label: "New Zealand",
         initial: { ECO: 62, HAP: 65, ENV: 60, SEC: 75 },
-        goals: { ECO: 70, HAP: 78, ENV: 78 }
+        goals: { ECO: 68, HAP: 75, ENV: 72 }
+    },
+    singapore: {
+        label: "Singapore",
+        initial: { ECO: 82, HAP: 60, ENV: 54, SEC: 70 },
+        goals: { ECO: 85, HAP: 70, ENV: 65 }
     }
 };
 

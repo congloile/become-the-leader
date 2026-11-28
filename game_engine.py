@@ -93,9 +93,29 @@ COUNTRY_CONFIGS = {
             "SEC": 75
         },
         "win_requirements": {
-            "ECO": 70,
-            "HAP": 78,
-            "ENV": 78
+            "ECO": 68,
+            "HAP": 75,
+            "ENV": 72
+        },
+        "security_limits": {
+            "easy": 20,
+            "medium": 40,
+            "hard": 50
+        }
+    },
+
+
+    "singapore": {
+        "initial_stats": {
+            "ECO": 82,
+            "HAP": 60,
+            "ENV": 54,
+            "SEC": 70
+        },
+        "win_requirements": {
+            "ECO": 85,
+            "HAP": 70,
+            "ENV": 65
         },
         "security_limits": {
             "easy": 20,

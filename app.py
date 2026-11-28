@@ -58,7 +58,7 @@ def start_game():
         return jsonify({"error": "Name must be 1-30 characters"}), 400
 
     # Available countries
-    if country not in ("finland", "newzealand"):
+    if country not in ("finland", "newzealand", "singapore"):
         return jsonify({"error": "Country not available"}), 400
 
     # Validate difficulty
