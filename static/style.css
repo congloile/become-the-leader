@@ -59,16 +59,10 @@ h1 {
 }
 
 .subtitle {
-    margin: 18px 0 8px;
+    margin: 18px 0 28px;
     font-size: px;
     line-height: 1.6;
     color: #d3dce6;
-}
-
-.availability {
-    color: #a9b9c8;
-    font-size: 14px;
-    margin-bottom: 38px;
 }
 
 .menu-buttons {

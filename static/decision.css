@@ -57,93 +57,173 @@
     color: #f5d38b;
 }
 
+/* Semi-flat National Indicators */
 
-/* National indicators */
 
 #mini-indicators {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    gap: 24px;
+    width: 100%;
 }
 
 .mini-indicator {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+    min-width: 0;
 }
 
 .mini-indicator-header {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.indicator-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .mini-track {
     position: relative;
-    height: 12px;
-    background: #111d2b;
-    border-radius: 6px;
+    width: 100%;
+    height: 9px;
+    background: #101d2d;
+    border-radius: 999px;
     overflow: hidden;
 }
 
 .mini-fill {
     height: 100%;
     background: #e9bd63;
-    border-radius: 6px;
+    border-radius: 999px;
 }
-
-.mini-limit {
-    position: absolute;
-    top: 0;
-    width: 3px;
-    height: 100%;
-    background: #ff6262;
-}
-
 
 /* Collapsible victory goals */
 
+/* ========================================
+   VICTORY CONDITIONS
+   ======================================== */
+
 .victory-goals {
-    padding: 18px 24px;
+    padding: 24px;
 }
 
-.victory-goals summary {
-    font-size: 16px;
+.victory-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    color: #f5d38b;
+    font-size: 20px;
     font-weight: 600;
-    cursor: pointer;
 }
 
-.victory-goals summary:hover {
-    color: #ffffff;
+.victory-heading span {
+    font-size: 26px;
+    line-height: 1;
+    color: #e9bd63;
 }
 
-.victory-goals summary:focus-visible {
-    outline: 2px solid #e9bd63;
-    outline-offset: 5px;
-}
+/* Three victory condition cards */
 
 .goals-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.goal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 20px 12px;
+    background: rgba(46, 65, 85, 0.75);
+    border: 1px solid #50657b;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.goal-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.goal-name {
+    color: #f0f2f6;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.goal-card strong {
+    color: #f5d38b;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Game Over conditions */
+
+.goal-warning {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-top: 20px;
 }
 
-.goals-content > div {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px 0;
-    border-bottom: 1px solid #42566e;
-}
-
-.goals-content strong {
-    color: #f5d38b;
+.goal-warning span {
+    color: #e9bd63;
+    font-size: 19px;
 }
 
 #goal-limits {
-    margin-bottom: 0;
+    margin: 0;
     color: #bac9d8;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
+/* Responsive victory cards */
+
+@media (max-width: 600px) {
+    .goals-content {
+        gap: 8px;
+    }
+
+    .goal-card {
+        padding: 16px 6px;
+        gap: 10px;
+    }
+
+    .goal-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .goal-name {
+        font-size: 12px;
+    }
+
+    .goal-card strong {
+        font-size: 26px;
+    }
+
+    #goal-limits {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .goals-content {
+        grid-template-columns: 1fr;
+    }
+}
 
 /* Scenario and policy choices */
 
@@ -369,15 +449,59 @@
     }
 }
 
+/* ========================================
+   COUNTRY BACKGROUND — FINLAND
+   ======================================== */
+
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -12px;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(12, 23, 38, 0.45),
+            rgba(12, 23, 38, 0.55)
+        ),
+        var(--country-background,
+            url("/static/images/finland-bg.jpg"));
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+/* Keep game content above the background */
+
+.decision-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Slightly transparent panels */
+
+.indicator-panel,
+.scenario-panel,
+.victory-goals {
+    background: rgba(24, 40, 59, 0.90);
+    border: 1px solid rgba(130, 155, 180, 0.35);
+}
+
 /* Responsive layout */
 
 @media (max-width: 700px) {
     .decision-container {
         padding: 25px 18px;
-    }
-
-    #mini-indicators {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .indicator-panel,
@@ -387,5 +511,134 @@
 
     .victory-goals {
         padding: 16px 20px;
+    }
+}
+
+
+/* ========================================
+   GAME HUD — COUNTRY & ROUND
+   ======================================== */
+
+.game-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 24px;
+    color: #f0f2f6;
+}
+
+.hud-country {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#country-flag {
+    font-size: 25px;
+    line-height: 1;
+}
+
+#round-display {
+    font-size: 16px;
+    color: #f5d38b;
+}
+
+.decision-header h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0 0 12px;
+}
+
+.decision-meta {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 15px;
+    color: #d3dce6;
+}
+
+.decision-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+
+    font-size: 16px;
+    font-weight: 500;
+    color: #ffffff;
+
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+#difficulty-display {
+    color: #f5d38b;
+    font-weight: 700;
+}
+
+#phase-display {
+    color: #ffffff;
+}
+
+/* National indicator icons */
+
+.mini-indicator-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.indicator-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.current-round {
+    color: #fff2bd;
+    font-size: 1.05em;
+    font-weight: 800;
+    text-shadow: 0 0 8px rgba(245, 211, 139, 0.35);
+}
+
+.indicator-panel,
+.scenario-panel,
+.victory-goals {
+    background: rgba(27, 45, 66, 0.94);
+    border: 1px solid rgba(171, 194, 218, 0.32);
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+@media (max-width: 600px) {
+    .game-hud {
+        margin-bottom: 20px;
+    }
+
+    .hud-country,
+    #round-display {
+        font-size: 14px;
+    }
+
+    #country-flag {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 700px) {
+    #mini-indicators {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    #mini-indicators {
+        grid-template-columns: 1fr;
     }
 }
