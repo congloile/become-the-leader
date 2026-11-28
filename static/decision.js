@@ -75,9 +75,20 @@ function renderIndicators(game) {
         const item = document.createElement("div");
         item.className = "mini-indicator";
 
+        
         const header = document.createElement("div");
         header.className = "mini-indicator-header";
-        header.textContent = `${code}: ${value}`;
+
+        const icon = document.createElement("img");
+        icon.src = `/static/images/icons/ico_${code.toLowerCase()}.png`;
+        icon.alt = "";
+        icon.className = "indicator-icon";
+
+        const label = document.createElement("span");
+        label.textContent = `${code}: ${value}`;
+
+        header.append(icon, label);
+
 
         const track = document.createElement("div");
         track.className = "mini-track";
@@ -86,11 +97,7 @@ function renderIndicators(game) {
         fill.className = "mini-fill";
         fill.style.width = `${value}%`;
 
-        const marker = document.createElement("div");
-        marker.className = "mini-limit";
-        marker.style.left = `${limit}%`;
-
-        track.append(fill, marker);
+        track.appendChild(fill);
         item.append(header, track);
         container.appendChild(item);
     }
@@ -261,6 +268,22 @@ function renderPolicyAnalysis(choice) {
     panel.hidden = false;
 }
 
+function setCountryBackground(country) {
+    const backgrounds = {
+        finland: "/static/images/finland-bg.jpg",
+        newzealand: "/static/images/newzealand-bg.jpg",
+        singapore: "/static/images/singapore-bg.jpg"
+    };
+
+    const image = backgrounds[country];
+
+    if (image) {
+        document.body.style.setProperty(
+            "--country-background",
+            `url("${image}")`
+        );
+    }
+}
 
 async function loadDecision() {
     if (!gameId) {
@@ -281,6 +304,35 @@ async function loadDecision() {
 
         const game = result.game;
 
+        // Set background according to the selected country
+        setCountryBackground(game.country);
+
+        const countryInfo = {
+            finland: {
+                name: "Finland",
+                flag: "🇫🇮"
+            },
+            newzealand: {
+                name: "New Zealand",
+                flag: "🇳🇿"
+            },
+            singapore: {
+                name: "Singapore",
+                flag: "🇸🇬"
+            }
+        };
+
+        const selectedCountry = countryInfo[game.country];
+
+if (selectedCountry) {
+    document.getElementById("country-name").textContent =
+        selectedCountry.name;
+
+    document.getElementById("country-flag").textContent =
+        selectedCountry.flag;
+}
+
+
         if (game.status !== "playing") {
             window.location.replace("/results");
             return;
@@ -294,8 +346,8 @@ async function loadDecision() {
 
         currentRound = game.round;
 
-        document.getElementById("round-display")
-            .textContent = `Round ${game.round} / 10`;
+        document.getElementById("round-display").innerHTML =
+            `Round <span class="current-round">${game.round}</span> / 10`;
 
         document.getElementById("difficulty-display")
             .textContent = game.difficulty.toUpperCase();
@@ -312,14 +364,22 @@ async function loadDecision() {
 
         renderIndicators(game);
 
-        // Show the goals for the country selected at game start.
-        renderVictoryGoals(game);
+        // Display current progress towards victory goals
+        document.getElementById("goal-eco").textContent =
+            `${game.indicators.ECO} / 70`;
 
+        document.getElementById("goal-hap").textContent =
+            `${game.indicators.HAP} / 80`;
+
+        document.getElementById("goal-env").textContent =
+            `${game.indicators.ENV} / 75`;
+
+        // Display Game Over conditions
         const rules = difficultyRules[game.difficulty];
 
         document.getElementById("goal-limits").textContent =
-            `Game Over: ECO/HAP/ENV ≤ ${rules.limit}; ` +
-            `Security ≤ ${rules.secLimit}.`;
+            `Game Over: ECO/HAP/ENV ≤ ${rules.limit} · ` +
+            `SEC ≤ ${rules.secLimit}`;
 
         renderChoices(scenario.choices);
 

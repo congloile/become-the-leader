@@ -32,11 +32,20 @@
   <body>
     <main class="decision-container">
       <!-- Page header -->
+
       <header class="decision-header">
+        <div class="game-hud">
+          <div class="hud-country">
+            <span id="country-flag">🇫🇮</span>
+            <span id="country-name">Finland</span>
+          </div>
+
+          <strong id="round-display">Round 1 / 10</strong>
+        </div>
+
         <h1>POLICY DECISION</h1>
 
         <div class="decision-meta">
-          <strong id="round-display">Loading...</strong>
           <span id="difficulty-display"></span>
           <span id="phase-display"></span>
         </div>
@@ -48,29 +57,35 @@
         <div id="mini-indicators"></div>
       </section>
 
-      <!-- Collapsible victory goals -->
-      <details class="victory-goals">
-        <summary>View Victory Goals</summary>
+      <!-- Victory Conditions -->
+      <section class="victory-goals">
+        <h2 class="victory-heading">
+          <span aria-hidden="true">◎</span>
+          Victory Conditions
+        </h2>
 
         <div class="goals-content">
           <div>
-            <span id="goal-label-eco">Economy ≥ —</span>
+            <span>Economy ≥ 70</span>
             <strong id="goal-eco">—</strong>
           </div>
 
           <div>
-            <span id="goal-label-hap">Happiness ≥ —</span>
+            <span>Happiness ≥ 80</span>
             <strong id="goal-hap">—</strong>
           </div>
 
           <div>
-            <span id="goal-label-env">Environment ≥ —</span>
+            <span>Environment ≥ 75</span>
             <strong id="goal-env">—</strong>
           </div>
+        </div>
 
+        <div class="goal-warning">
+          <span aria-hidden="true">⚠</span>
           <p id="goal-limits"></p>
         </div>
-      </details>
+      </section>
 
       <!-- Current scenario -->
       <section class="scenario-panel">
