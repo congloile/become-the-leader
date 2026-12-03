@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Become the Leader</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='about.css') }}"
+    />
+  </head>
+
+  <body>
+    <main class="about-container">
+      <header class="about-header">
+        <img
+          src="{{ url_for('static', filename='images/game-logo.png') }}"
+          alt="Become the Leader official game emblem"
+          class="game-logo-image"
+        />
+        <h1>ABOUT THE GAME</h1>
+        <p>Three nations. Ten rounds. One leadership journey.</p>
+      </header>
+
+      <section class="about-panel" aria-labelledby="game-heading">
+        <h2 id="game-heading">Become the Leader</h2>
+        <p>
+          Become the Leader is a browser-based strategy game for people
+          interested in politics, international affairs and decision-making.
+          Take the role of a national leader and guide Finland, New Zealand or
+          Singapore through ten rounds of national challenges.
+        </p>
+        <p>
+          Each country has its own challenges and victory goals. Your decisions
+          affect the economy, environment, happiness and security of your
+          nation. Every choice has consequences, and every policy involves
+          trade-offs.
+        </p>
+      </section>
+
+      <section class="about-panel" aria-labelledby="purpose-heading">
+        <h2 id="purpose-heading">Our Purpose</h2>
+        <p>
+          We created this game to make national policies and their consequences
+          easier to understand in a simple and interactive way. Players are
+          encouraged to think critically, consider different perspectives and
+          balance competing national priorities.
+        </p>
+      </section>
+
+      <section class="about-panel" aria-labelledby="sdg-heading">
+        <h2 id="sdg-heading">Sustainable Development Goals</h2>
+
+        <p>
+          Become the Leader explores several United Nations Sustainable
+          Development Goals (SDGs), including:
+        </p>
+
+        <ul>
+          <li>SDG 7 – Affordable and Clean Energy</li>
+          <li>SDG 8 – Decent Work and Economic Growth</li>
+          <li>SDG 11 – Sustainable Cities and Communities</li>
+          <li>SDG 13 – Climate Action</li>
+          <li>SDG 15 – Life on Land</li>
+          <li>SDG 16 – Peace, Justice and Strong Institutions</li>
+        </ul>
+
+        <p>
+          Through realistic policy challenges, the game encourages players to
+          consider the trade-offs between economic growth, environmental
+          sustainability, social well-being and national security.
+        </p>
+      </section>
+
+      <section class="about-panel" aria-labelledby="development-heading">
+        <h2 id="development-heading">Development Team</h2>
+
+        <p>
+          Developed as a Software 2 team project in the Information Technology
+          degree programme at Metropolia University of Applied Sciences,
+          Finland.
+        </p>
+
+        <p><strong>Team Members</strong></p>
+
+        <ul>
+          <li>Cong Loi Le</li>
+          <li>Saduni Imesha Hapuarachchige</li>
+          <li>Muna Pandey</li>
+        </ul>
+
+        <p class="about-project-year">
+          2026 | Educational strategy game | Ages 12+
+        </p>
+      </section>
+
+      <section
+        class="about-panel about-disclaimer"
+        aria-labelledby="disclaimer-heading"
+      >
+        <h2 id="disclaimer-heading">Disclaimer</h2>
+        <p>
+          The scenarios are inspired by real-world issues but are simplified for
+          educational and entertainment purposes. The game does not aim to
+          predict actual policy outcomes or promote any political ideology.
+        </p>
+      </section>
+
+      <nav class="about-actions" aria-label="Page navigation">
+        <a class="about-menu-button" href="/">Back to Main Menu</a>
+      </nav>
+    </main>
+  </body>
+</html>
