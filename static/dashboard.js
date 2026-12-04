@@ -13,6 +13,108 @@ const difficultyRules = {
     hard: { limit: 30, secLimit: 50 }
 };
 
+// The chosen country is stored in the game data returned by the backend.
+// This also prevents Singapore/NZ games from displaying "Finland".
+const countryDetails = {
+    finland: { title: "Finland — The Welfare State" },
+    newzealand: { title: "New Zealand — The Nature Nation" },
+    singapore: { title: "Singapore — Economic Powerhouse" }
+};
+
+function countryKey(value) {
+    const raw = typeof value === "string"
+        ? value
+        : (value && (value.code || value.id || value.name)) || "";
+    const key = String(raw).toLowerCase().replace(/[^a-z]/g, "");
+
+    if (key === "fi" || key === "finland") return "finland";
+    if (key === "nz" || key === "newzealand") return "newzealand";
+    if (key === "sg" || key === "singapore") return "singapore";
+    return "";
+}
+
+function updateCountry(game, result) {
+    const value = game.country ?? game.country_name ?? game.country_code
+        ?? game.selected_country ?? result.country
+        ?? sessionStorage.getItem("selected_country");
+    const key = countryKey(value);
+    const known = countryDetails[key];
+
+    document.getElementById("country-display").textContent = known
+        ? known.title
+        : (typeof value === "string" && value.trim()
+            ? value
+            : "Your Country");
+
+    if (key) {
+        document.body.dataset.country = key;
+    } else {
+        delete document.body.dataset.country;
+    }
+
+    return key;
+}
+
+// Read targets if the backend exposes them. Never invent SG/NZ targets.
+// Finland fallback preserves values in the originally uploaded dashboard.
+function findGoal(source, code) {
+    if (!source || typeof source !== "object") return null;
+    const aliases = { ECO: ["ECO", "eco", "economy"],
+                      HAP: ["HAP", "hap", "happiness"],
+                      ENV: ["ENV", "env", "environment"] };
+    for (const key of aliases[code]) {
+        const item = source[key];
+        const raw = item && typeof item === "object"
+            ? (item.min ?? item.minimum ?? item.threshold)
+            : item;
+        if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+    }
+    return null;
+}
+
+function getGoals(game, result, country) {
+    const possible = [
+        game.goals, game.win_conditions, game.victory_conditions,
+        game.target_indicators, result.goals,
+    ];
+    const fromApi = {};
+    for (const code of ["ECO", "HAP", "ENV"]) {
+        for (const source of possible) {
+            const value = findGoal(source, code);
+            if (value !== null) {
+                fromApi[code] = value;
+                break;
+            }
+        }
+    }
+
+    // Only fall back to Finland's previously displayed numbers.
+    // Update these if the backend's current Finland rules differ.
+    const fallback = country === "finland"
+        ? { ECO: 70, HAP: 80, ENV: 75 }
+        : {};
+    return { ...fallback, ...fromApi };
+}
+
+function updateGoals(stats, goals) {
+    const entries = [
+        ["ECO", "Economy", "eco"],
+        ["HAP", "Happiness", "hap"],
+        ["ENV", "Environment", "env"],
+    ];
+    for (const [code, label, prefix] of entries) {
+        const threshold = goals[code];
+        const available = typeof threshold === "number";
+        document.getElementById(`${prefix}-goal-label`).textContent = available
+            ? `${label} ≥ ${threshold}`
+            : `${label} goal: see country rules`;
+        document.getElementById(`${prefix}-goal`).textContent = available
+            ? `${stats[code]} / ${threshold}`
+            : `${stats[code]} / —`;
+    }
+}
+
+
 function getPhase(round) {
     if (round <= 3) {
         return "Phase 1: Establish Your Government";
@@ -102,6 +204,8 @@ async function loadDashboard() {
         const game = result.game;
         const stats = game.indicators;
         const rules = difficultyRules[game.difficulty];
+        const country = updateCountry(game, result);
+        updateGoals(stats, getGoals(game, result, country));
 
         document.getElementById("round-display").textContent =
             `Round ${game.round} / 10`;
@@ -114,15 +218,6 @@ async function loadDashboard() {
 
         document.getElementById("player-display").textContent =
             game.player_name;
-
-        document.getElementById("eco-goal").textContent =
-            `${stats.ECO} / 70`;
-
-        document.getElementById("hap-goal").textContent =
-            `${stats.HAP} / 80`;
-
-        document.getElementById("env-goal").textContent =
-            `${stats.ENV} / 75`;
 
         document.getElementById("limits-note").textContent =
             `Game Over if ECO/HAP/ENV ≤ ${rules.limit}, ` +
@@ -138,8 +233,8 @@ async function loadDashboard() {
 
         if (game.status === "playing") {
             message.textContent =
-                "Your government is ready. " +
-                "Decision screen will be connected next.";
+                "Your government is ready. Review the indicators " +
+                "and begin your next round.";
         } else {
             message.textContent =
                 `Game status: ${game.status}`;

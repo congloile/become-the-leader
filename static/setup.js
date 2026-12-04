@@ -33,6 +33,7 @@ const countryDetails = {
 };
 
 let selectedCountry = "finland";
+let isStarting = false;
 
 function selectCountry(country) {
     const details = countryDetails[country];
@@ -49,17 +50,12 @@ function selectCountry(country) {
     const goalsBox = document.querySelector(".goals-box");
     if (goalsBox) {
         const title = goalsBox.querySelector("h3");
-        const goals = goalsBox.querySelectorAll("p");
-        const startingStats = goalsBox.querySelector("small");
+        const goals = goalsBox.querySelectorAll("[data-goal]");
 
         if (title) title.textContent = `${details.label} - Victory Goals`;
-        if (goals[0]) goals[0].textContent = `Economy (ECO) ≥ ${details.goals.ECO}`;
-        if (goals[1]) goals[1].textContent = `Happiness (HAP) ≥ ${details.goals.HAP}`;
-        if (goals[2]) goals[2].textContent = `Environment (ENV) ≥ ${details.goals.ENV}`;
-        if (startingStats) {
-            const s = details.initial;
-            startingStats.textContent = `Starting indicators: ECO ${s.ECO} | HAP ${s.HAP} | ENV ${s.ENV} | SEC ${s.SEC}`;
-        }
+        goals.forEach((goal) => {
+            goal.textContent = `≥ ${details.goals[goal.dataset.goal]}`;
+        });
     }
 
     validateSetup();
@@ -86,7 +82,7 @@ function validateSetup() {
         'input[name="difficulty"]:checked'
     );
 
-    startButton.disabled = !name || !selectedDifficulty || !selectedCountry;
+    startButton.disabled = isStarting || !name || !selectedDifficulty || !selectedCountry;
 }
 
 playerName.addEventListener("input", validateSetup);
@@ -116,8 +112,11 @@ setupForm.addEventListener("submit", async (event) => {
         'input[name="difficulty"]:checked'
     ).value;
 
+    isStarting = true;
     startButton.disabled = true;
-    setupMessage.textContent = "Creating game...";
+    startButton.textContent = "Starting...";
+    startButton.setAttribute("aria-busy", "true");
+    setupMessage.textContent = "";
 
     try {
         const response = await fetch("/api/start", {
@@ -152,6 +151,9 @@ setupForm.addEventListener("submit", async (event) => {
         window.location.href = "/decision";
 
     } catch (error) {
+        isStarting = false;
+        startButton.textContent = "Start Game";
+        startButton.removeAttribute("aria-busy");
         setupMessage.textContent = error.message;
         validateSetup();
     }

@@ -22,11 +22,11 @@
     ></script>
   </head>
 
-  <body>
+  <body class="dashboard-page">
     <main class="dashboard-container">
       <header class="dashboard-header">
         <h1>BECOME THE LEADER</h1>
-        <p>Finland — The Welfare State</p>
+        <p id="country-display">Loading country...</p>
       </header>
 
       <div class="dashboard-info">
@@ -56,17 +56,17 @@
           <h2>Your Goals After Round 10</h2>
 
           <div class="goal-item">
-            <span>Economy ≥ 70</span>
+            <span id="eco-goal-label">Economy goal</span>
             <strong id="eco-goal">...</strong>
           </div>
 
           <div class="goal-item">
-            <span>Happiness ≥ 80</span>
+            <span id="hap-goal-label">Happiness goal</span>
             <strong id="hap-goal">...</strong>
           </div>
 
           <div class="goal-item">
-            <span>Environment ≥ 75</span>
+            <span id="env-goal-label">Environment goal</span>
             <strong id="env-goal">...</strong>
           </div>
 

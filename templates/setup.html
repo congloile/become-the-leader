@@ -25,7 +25,7 @@
     />
   </head>
 
-  <body>
+  <body class="setup-page">
     <main class="setup-container">
       <header class="setup-header">
         <h1>NEW GAME</h1>
@@ -57,34 +57,40 @@
               <span class="flag">🇫🇮</span>
               <h3>Finland</h3>
               <p>The Welfare State</p>
-              <span class="country-status"> Available </span>
             </div>
 
             <div class="country-card" data-country="newzealand">
               <span class="flag">🇳🇿</span>
               <h3>New Zealand</h3>
               <p>The Nature Nation</p>
-              <span class="country-status">Available</span>
             </div>
 
             <div class="country-card" data-country="singapore">
               <span class="flag">🇸🇬</span>
               <h3>Singapore</h3>
               <p>Economic Powerhouse</p>
-              <span class="country-status">Available</span>
             </div>
           </div>
 
-          <div class="goals-box">
+          <div class="goals-box" aria-live="polite" aria-atomic="true">
             <h3>Finland - Victory Goals</h3>
-
-            <p>Economy (ECO) ≥ 70</p>
-            <p>Happiness (HAP) ≥ 80</p>
-            <p>Environment (ENV) ≥ 75</p>
-
-            <small>
-              Starting indicators: ECO 65 | HAP 70 | ENV 70 | SEC 60
-            </small>
+            <div class="victory-goals-grid">
+              <div class="victory-goal">
+                <svg class="victory-goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 5-5 4 4 5-7"/></svg>
+                <span class="victory-goal-label">Economy</span>
+                <strong class="victory-goal-value" data-goal="ECO">≥ 70</strong>
+              </div>
+              <div class="victory-goal">
+                <svg class="victory-goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+                <span class="victory-goal-label">Happiness</span>
+                <strong class="victory-goal-value" data-goal="HAP">≥ 80</strong>
+              </div>
+              <div class="victory-goal">
+                <svg class="victory-goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-9 0-15 4-15 11a5 5 0 0 0 5 5c7 0 10-6 10-16Z"/><path d="M3 22 15 10"/></svg>
+                <span class="victory-goal-label">Environment</span>
+                <strong class="victory-goal-value" data-goal="ENV">≥ 75</strong>
+              </div>
+            </div>
           </div>
         </section>
 

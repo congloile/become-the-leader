@@ -1,4 +1,10 @@
 /* Player Setup — single source of styles, no override duplicates */
+/* Keep the setup page plain; only country cards have image backgrounds. */
+body.setup-page {
+    min-height: 100vh;
+    background: #142032;
+}
+
 .setup-container {
     max-width: 1050px;
     margin: 0 auto;
@@ -55,6 +61,7 @@
 }
 
 #player-name {
+    box-sizing: border-box;
     width: 100%;
     max-width: 420px;
     padding: 14px;
@@ -64,11 +71,24 @@
     color: #ffffff;
     font-family: inherit;
     font-size: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-#player-name:focus-visible {
+#player-name:hover {
+    border-color: #94a3b8;
+}
+
+#player-name:focus {
     outline: 2px solid #e9bd63;
     outline-offset: 2px;
+    border-color: #e9bd63;
+    box-shadow: 0 0 0 4px rgba(233, 189, 99, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #player-name {
+        transition: none;
+    }
 }
 
 /* Country and difficulty cards */
@@ -88,12 +108,92 @@
     text-align: center;
 }
 
+/* Country cards: blurred images, clear text and gold selection border. */
+.country-card {
+    box-sizing: border-box;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    cursor: pointer;
+    color: #ffffff;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.country-card[data-country="finland"] {
+    --country-image: url("images/finland-bg.jpg");
+}
+
+.country-card[data-country="newzealand"] {
+    --country-image: url("images/newzealand-bg.jpg");
+}
+
+.country-card[data-country="singapore"] {
+    --country-image: url("images/singapore_scenario_bg.webp");
+}
+
+/* The image is blurred, not the flag, text or border. */
+.country-card::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--country-image, none);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(1.5px) brightness(0.42);
+    transition: filter 0.2s ease;
+}
+
+.country-card:not(.selected):not(.unavailable):hover {
+    background: #2b4057;
+    border-color: #718ba5;
+}
+
+.country-card:not(.selected):not(.unavailable):hover::before {
+    filter: blur(1.5px) brightness(0.52);
+}
+
 .country-card.selected {
+    background: #273b50;
     border-color: #e9bd63;
+}
+
+.country-card.selected::before {
+    filter: blur(1.5px) brightness(0.54);
+}
+
+.country-card.selected:not(.unavailable):hover {
+    background: #30455b;
+    border-color: #e9bd63;
+}
+
+.country-card.selected:not(.unavailable):hover::before {
+    filter: blur(1.5px) brightness(0.60);
+}
+
+.country-card:focus-visible {
+    outline: 2px solid #f5d38b;
+    outline-offset: 3px;
 }
 
 .country-card.unavailable {
     opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .country-card,
+    .country-card::before {
+        transition: none;
+    }
 }
 
 .flag {
@@ -107,44 +207,87 @@
 }
 
 .country-card p {
+    margin: 12px 0 0;
     font-size: 14px;
     color: #d3dce6;
 }
 
-.country-status {
-    display: inline-block;
-    margin-top: 10px;
-    color: #e9bd63;
-    font-size: 13px;
-}
-
-/* Finland victory goals */
+/* Compact victory goals: show targets only; current indicators live in gameplay. */
 .goals-box {
     margin-top: 20px;
-    padding: 20px 24px;
+    padding: 18px 24px 20px;
     background: #223449;
-    border-left: 4px solid #e9bd63;
-    border-radius: 8px;
+    border: 1px solid #42566e;
+    border-radius: 10px;
 }
 
 .goals-box h3 {
-    margin-top: 0;
+    margin: 0 0 16px;
     color: #f5d38b;
+    font-size: 18px;
+    font-weight: 600;
 }
 
-.goals-box p {
-    margin: 8px 0;
+.victory-goals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
 }
 
-.goals-box small,
+.victory-goal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+}
+
+.victory-goal-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    color: #e9bd63;
+}
+
+.victory-goal:nth-child(3) .victory-goal-icon {
+    color: #81b89a;
+}
+
+.victory-goal-label {
+    color: #d3dce6;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.victory-goal-value {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+@media (max-width: 480px) {
+    .goals-box {
+        padding: 16px 10px;
+    }
+
+    .victory-goals-grid {
+        gap: 4px;
+    }
+
+    .victory-goal-label {
+        font-size: 12px;
+    }
+
+    .victory-goal-value {
+        font-size: 22px;
+    }
+}
+
 .difficulty-note {
     color: #bac9d8;
     line-height: 1.6;
-}
-
-.goals-box small {
-    display: block;
-    margin-top: 14px;
 }
 
 /* Compact difficulty cards */
@@ -282,6 +425,77 @@
     border-color: #e9bd63;
 }
 
+/* Difficulty colors */
+.difficulty-card:has(input[value="easy"]) {
+    --difficulty-color: #81b89a;
+}
+
+.difficulty-card:has(input[value="medium"]) {
+    --difficulty-color: #e9bd63;
+}
+
+.difficulty-card:has(input[value="hard"]) {
+    --difficulty-color: #d97878;
+}
+
+.difficulty-card strong {
+    color: var(--difficulty-color);
+}
+
+.difficulty-card input {
+    accent-color: var(--difficulty-color);
+}
+
+.difficulty-card:hover,
+.difficulty-card:has(input:checked) {
+    border-color: var(--difficulty-color);
+}
+
+.difficulty-card:has(input:checked) {
+    background: color-mix(
+        in srgb,
+        var(--difficulty-color) 12%,
+        #223449
+    );
+}
+
+.difficulty-card:focus-within {
+    outline-color: var(--difficulty-color);
+}
+
+/* Difficulty rules colors */
+.difficulty-section:has(input[value="easy"]:checked) {
+    --rules-color: #81b89a;
+}
+
+.difficulty-section:has(input[value="medium"]:checked) {
+    --rules-color: #e9bd63;
+}
+
+.difficulty-section:has(input[value="hard"]:checked) {
+    --rules-color: #d97878;
+}
+
+.difficulty-rules-box {
+    border-left-color: var(--rules-color, #e9bd63);
+    transition: border-color 0.2s ease;
+}
+
+.difficulty-detail strong {
+    color: var(--rules-color, #e9bd63);
+}
+
+/* Hide native radio buttons visually */
+.difficulty-card {
+    position: relative;
+}
+
+.difficulty-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
 
 @media (max-width: 700px) {
     .country-grid,

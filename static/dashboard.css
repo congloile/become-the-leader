@@ -173,3 +173,64 @@
         padding: 15px;
     }
 }
+
+/* ==========================================================
+   UI POLISH: Dashboard buttons + optional Singapore backdrop
+   The backdrop is reused from the AI scenario artwork.
+   ========================================================== */
+body.dashboard-page {
+    min-height: 100vh;
+}
+
+/* The image is displayed only when the API identifies Singapore. */
+body.dashboard-page[data-country="singapore"] {
+    background-image:
+        linear-gradient(rgba(10, 22, 38, .82), rgba(10, 22, 38, .9)),
+        url("images/singapore_scenario_bg.webp");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Interactive controls get hover/focus feedback; information panels don't. */
+.dashboard-actions button {
+    transition: background-color .18s ease, box-shadow .18s ease,
+                transform .18s ease;
+}
+
+#menu-button:hover:not(:disabled) {
+    background: #58708b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+}
+
+#begin-button:hover:not(:disabled) {
+    background: #f5d38b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+}
+
+.dashboard-actions button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.dashboard-actions button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-actions button {
+        transition: none;
+    }
+    .dashboard-actions button:hover:not(:disabled) {
+        transform: none;
+    }
+}
+
+@media (max-width: 700px) {
+    body.dashboard-page[data-country="singapore"] {
+        background-attachment: scroll;
+    }
+}

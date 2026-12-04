@@ -27,14 +27,9 @@ function renderVictoryGoals(game) {
         throw new Error(`Victory goals not configured for ${country}`);
     }
 
-    const labels = { ECO: "Economy", HAP: "Happiness", ENV: "Environment" };
-
     for (const code of ["ECO", "HAP", "ENV"]) {
-        const key = code.toLowerCase();
-        document.getElementById(`goal-label-${key}`).textContent =
-            `${labels[code]} ≥ ${goals[code]}`;
-        document.getElementById(`goal-${key}`).textContent =
-            `${game.indicators[code]} / ${goals[code]}`;
+        document.getElementById(`goal-${code.toLowerCase()}`).textContent =
+            `≥ ${goals[code]}`;
     }
 }
 
@@ -364,15 +359,8 @@ if (selectedCountry) {
 
         renderIndicators(game);
 
-        // Display current progress towards victory goals
-        document.getElementById("goal-eco").textContent =
-            `${game.indicators.ECO} / 70`;
-
-        document.getElementById("goal-hap").textContent =
-            `${game.indicators.HAP} / 80`;
-
-        document.getElementById("goal-env").textContent =
-            `${game.indicators.ENV} / 75`;
+        // Display the selected country's victory targets only.
+        renderVictoryGoals(game);
 
         // Display Game Over conditions
         const rules = difficultyRules[game.difficulty];
