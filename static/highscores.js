@@ -1,99 +1,68 @@
-/* ========================================
-   BECOME THE LEADER — HIGH SCORES
-   ======================================== */
-
-const countrySelect = document.getElementById("country-select");
-const difficultySelect = document.getElementById("difficulty-select");
+/* BECOME THE LEADER — LEADERBOARD */
+const filters = document.querySelectorAll('.highscores-filters input[type="radio"]');
 const scoresBody = document.getElementById("scores-body");
 const scoresMessage = document.getElementById("scores-message");
+const scoresTable = scoresBody.closest("table");
+const rankingCountry = document.getElementById("ranking-country");
+const rankingDifficulty = document.getElementById("ranking-difficulty");
 const menuButton = document.getElementById("menu-button");
+const countryNames = { finland: "Finland", newzealand: "New Zealand", singapore: "Singapore" };
+const difficultyNames = { easy: "Easy", medium: "Medium", hard: "Hard" };
+let latestRequest = 0;
+let activeController;
 
-
-// Create one leaderboard row
+// Preserve API-provided rank, name and score; never inject player-provided HTML.
 function addScoreRow(player) {
     const row = document.createElement("tr");
-
+    const rank = Number(player.rank);
+    if ([1, 2, 3].includes(rank)) row.classList.add(`rank-${rank}`);
     const rankCell = document.createElement("td");
-    rankCell.textContent = player.rank;
-
+    const rankNumber = document.createElement("span");
+    rankNumber.className = "rank-number";
+    rankNumber.textContent = player.rank;
+    rankCell.append(rankNumber);
     const nameCell = document.createElement("td");
+    nameCell.className = "player-name";
     nameCell.textContent = player.player_name;
-
     const scoreCell = document.createElement("td");
+    scoreCell.className = "player-score";
     scoreCell.textContent = player.score;
-
-    row.appendChild(rankCell);
-    row.appendChild(nameCell);
-    row.appendChild(scoreCell);
-
-    scoresBody.appendChild(row);
+    row.append(rankCell, nameCell, scoreCell);
+    scoresBody.append(row);
 }
 
-
-// Load high scores from Flask API
 async function loadHighScores() {
-    const country = countrySelect.value;
-    const difficulty = difficultySelect.value;
-
+    const country = document.querySelector('input[name="country"]:checked').value;
+    const difficulty = document.querySelector('input[name="difficulty"]:checked').value;
+    const requestId = ++latestRequest;
+    if (activeController) activeController.abort();
+    activeController = new AbortController();
+    rankingCountry.textContent = countryNames[country];
+    rankingDifficulty.textContent = difficultyNames[difficulty];
+    rankingDifficulty.className = `difficulty-${difficulty}`;
     scoresBody.replaceChildren();
-    scoresMessage.textContent = "Loading high scores...";
-
+    scoresTable.setAttribute("aria-busy", "true");
+    scoresMessage.classList.remove("is-error");
+    scoresMessage.textContent = "Loading leaderboard…";
     try {
-        const params = new URLSearchParams({
-            country: country,
-            difficulty: difficulty
-        });
-
-        const response = await fetch(
-            `/api/highscores?${params.toString()}`
-        );
-
-        if (!response.ok) {
-            throw new Error("Failed to load high scores.");
-        }
-
+        const params = new URLSearchParams({ country, difficulty });
+        const response = await fetch(`/api/highscores?${params.toString()}`, { signal: activeController.signal });
+        if (!response.ok) throw new Error("Failed to load high scores. Please try again.");
         const data = await response.json();
-
-        // Ignore an outdated response if filters changed
-        if (
-            country !== countrySelect.value ||
-            difficulty !== difficultySelect.value
-        ) {
-            return;
-        }
-
-        if (!Array.isArray(data.scores)) {
-            throw new Error("Invalid high scores data.");
-        }
-
-        if (data.scores.length === 0) {
-            scoresMessage.textContent =
-                "No victories recorded for this difficulty yet.";
-            return;
-        }
-
-        for (const player of data.scores) {
-            addScoreRow(player);
-        }
-
-        scoresMessage.textContent = "";
-
+        if (requestId !== latestRequest) return;
+        if (!Array.isArray(data.scores)) throw new Error("Invalid high scores data.");
+        for (const player of data.scores) addScoreRow(player);
+        scoresMessage.textContent = data.scores.length ? "" : "No victories recorded for this nation and difficulty yet.";
     } catch (error) {
-        scoresMessage.textContent = error.message;
+        // Ignore cancelled or stale responses, including rapid A → B → A changes.
+        if (requestId !== latestRequest || error.name === "AbortError") return;
+        scoresMessage.classList.add("is-error");
+        scoresMessage.textContent = error.message || "Failed to load high scores.";
+    } finally {
+        if (requestId === latestRequest) scoresTable.setAttribute("aria-busy", "false");
     }
 }
 
-
-// Update leaderboard when filters change
-countrySelect.addEventListener("change", loadHighScores);
-difficultySelect.addEventListener("change", loadHighScores);
-
-
-// Return to Main Menu
-menuButton.addEventListener("click", () => {
-    window.location.href = "/";
-});
-
-
-// Load leaderboard when page opens
+filters.forEach(input => input.addEventListener("change", loadHighScores));
+menuButton.addEventListener("click", () => window.navigateTo("/"));
 loadHighScores();

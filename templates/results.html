@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="game-page-transition">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,31 +14,33 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
     <link rel="stylesheet" href="{{ url_for('static', filename='results.css') }}" />
+    <script src="{{ url_for('static', filename='transition.js') }}" defer></script>
     <script src="{{ url_for('static', filename='results.js') }}" defer></script>
   </head>
 
-  <body>
+  <body class="results-page">
     <main class="results-container">
       <header class="results-header">
+        <div class="results-hud" id="results-hud" hidden>
+          <div class="results-country">
+            <span id="country-flag" aria-hidden="true"></span>
+            <span id="country-name"></span>
+          </div>
+          <span id="difficulty-display"></span>
+        </div>
         <h1>GAME RESULTS</h1>
         <h2 id="result-title">Loading results...</h2>
         <p id="result-description"></p>
+        <section id="score-panel" aria-labelledby="score-heading" hidden>
+          <h3 id="score-heading">Final Score</h3>
+          <p id="final-score"></p>
+        </section>
       </header>
 
-      <section class="result-panel" aria-labelledby="indicators-heading">
+      <section class="result-panel" id="indicators-panel" aria-labelledby="indicators-heading" hidden>
         <h2 id="indicators-heading">Final National Indicators</h2>
         <div id="final-indicators"></div>
-      </section>
-
-      <section class="result-panel" aria-labelledby="goals-heading">
-        <h2 id="goals-heading">Victory Goals</h2>
-        <div id="final-goals"></div>
         <p id="result-reason"></p>
-      </section>
-
-      <section class="result-panel" id="score-panel" aria-labelledby="score-heading" hidden>
-        <h2 id="score-heading">Final Score</h2>
-        <p id="final-score"></p>
       </section>
 
       <p id="result-error" role="alert"></p>

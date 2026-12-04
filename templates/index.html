@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="game-page-transition">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,10 +16,11 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script src="{{ url_for('static', filename='transition.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='menu.js') }}" defer></script>
   </head>
 
   <body>
-    <script src="{{ url_for('static', filename='menu.js') }}"></script>
     <main class="menu-container">
       <img
         src="{{ url_for('static', filename='images/game-logo.png') }}"
@@ -32,13 +33,61 @@
       <p class="subtitle">Three nations. Ten rounds. One leadership journey.</p>
 
       <nav class="menu-buttons" aria-label="Main menu">
-        <button type="button" id="new-game">New Game</button>
+        <button type="button" id="new-game">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="m8 5 12 7-12 7Z"/>
+          </svg>
+          <span class="menu-button-label">New Game</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="m9 6 6 6-6 6"/>
+          </svg>
+        </button>
 
-        <button type="button" id="how-to-play">How to Play</button>
+        <button type="button" id="how-to-play">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 5c-3-2-7-3-10-1v15c3-2 7-1 10 1 3-2 7-3 10-1V4c-3-2-7-1-10 1Zm0 0v15"/>
+          </svg>
+          <span class="menu-button-label">How to Play</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="m9 6 6 6-6 6"/>
+          </svg>
+        </button>
 
-        <button type="button" id="high-scores">High Scores</button>
+        <button type="button" id="high-scores">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 20v-6h4v6ZM10 20V4h4v16ZM16 20V9h4v11Z"/>
+          </svg>
+          <span class="menu-button-label">Leaderboard</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="m9 6 6 6-6 6"/>
+          </svg>
+        </button>
 
-        <button type="button" id="about">About</button>
+        <button type="button" id="about">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>
+          </svg>
+          <span class="menu-button-label">About</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="m9 6 6 6-6 6"/>
+          </svg>
+        </button>
       </nav>
 
       <footer>12+ | Supports the UN Sustainable Development Goals</footer>

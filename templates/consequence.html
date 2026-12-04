@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="game-page-transition">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,6 +23,7 @@
       href="{{ url_for('static', filename='consequence.css') }}"
     />
 
+    <script src="{{ url_for('static', filename='transition.js') }}" defer></script>
     <script
       src="{{ url_for('static', filename='consequence.js') }}"
       defer
@@ -44,17 +45,17 @@
       </section>
 
       <section class="consequence-panel">
-        <h2>Indicator Changes</h2>
+        <h2>National Impact</h2>
 
         <div class="table-wrapper">
           <table class="impact-table">
             <thead>
               <tr>
-                <th>Indicator</th>
-                <th>Before</th>
-                <th>Base Effect</th>
-                <th>Actual Change</th>
-                <th>After</th>
+                <th scope="col">Indicator</th>
+                <th scope="col">Before</th>
+                <th scope="col">Base Effect</th>
+                <th scope="col">Actual Change</th>
+                <th scope="col">After</th>
               </tr>
             </thead>
 

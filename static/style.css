@@ -60,7 +60,7 @@ h1 {
 
 .subtitle {
     margin: 18px 0 28px;
-    font-size: px;
+    font-size: 16px;
     line-height: 1.6;
     color: #d3dce6;
 }
@@ -74,33 +74,89 @@ h1 {
     gap: 15px;
 }
 
+/* Primary and secondary menu actions. Keep styles scoped to the menu. */
 .menu-buttons button {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 16px;
+    align-items: center;
+    gap: 14px;
     width: 100%;
-    padding: 17px 24px;
-
-    border: 1px solid #e9bd63;
+    min-height: 58px;
+    padding: 14px 20px;
+    border: 1px solid #50657b;
     border-radius: 8px;
-
-    background-color: #e9bd63;
-    color: #142032;
-
-    font-size: 18px;
-    font-weight: 500;
-
+    background-color: #1b2d42;
+    color: #d3dce6;
+    font: 500 16px/1.4 "Inter", Arial, sans-serif;
+    text-align: left;
     cursor: pointer;
-    transition: background-color 0.2s,
-                transform 0.2s;
+    transition: background-color 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease, box-shadow 0.2s ease,
+                transform 0.15s ease, scale 0.15s ease;
 }
 
-.menu-buttons button:hover {
-    background-color: #142032;
+.menu-buttons .menu-icon {
+    width: 22px;
+    height: 22px;
     color: #e9bd63;
+}
+
+.menu-buttons .menu-button-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.menu-buttons .menu-arrow {
+    width: 16px;
+    height: 16px;
+    color: #a9bdd3;
+    opacity: 0.8;
+}
+
+/* The main action is the only filled gold button. */
+.menu-buttons #new-game {
+    background-color: #e9bd63;
+    border-color: #e9bd63;
+    color: #142032;
+    font-weight: 600;
+}
+
+.menu-buttons #new-game .menu-icon,
+.menu-buttons #new-game .menu-arrow {
+    color: #142032;
+}
+
+.menu-buttons button:hover:not(:disabled) {
+    background-color: #2c4054;
+    border-color: #e9bd63;
+    color: #f5d38b;
     transform: translateY(-2px);
 }
 
+.menu-buttons #new-game:hover:not(:disabled) {
+    background-color: #f5d38b;
+    color: #142032;
+    box-shadow: 0 4px 20px rgba(233, 189, 99, 0.16);
+}
+
+.menu-buttons button:active:not(:disabled) {
+    transform: none;
+}
+
+/* The shared page-transition rule supplies the 0.98 press scale. */
 .menu-buttons button:focus-visible {
-    outline: 3px solid white;
+    outline: 2px solid #f5d38b;
     outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-buttons button {
+        transition: none;
+    }
+
+    .menu-buttons button:hover:not(:disabled) {
+        transform: none;
+    }
 }
 
 footer {
@@ -119,7 +175,58 @@ footer {
         max-width: 100%;
     }
 
+    .menu-buttons button {
+        padding-inline: 16px;
+        gap: 12px;
+    }
+
     .subtitle {
         font-size: 16px;
+    }
+}
+
+/* ========================================
+   Shared page transitions
+   ======================================== */
+
+/* Keep the navy background still; only animate page content. */
+@keyframes gamePageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+html.game-page-transition body > main {
+    animation: gamePageEnter 300ms ease-out;
+    transition: opacity 150ms ease-in, transform 150ms ease-in;
+}
+
+html.game-page-transition.game-page-leaving body > main {
+    animation: none;
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+/* A small press response without overriding existing hover transforms. */
+html.game-page-transition button:not(:disabled):active {
+    scale: 0.98;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.game-page-transition body > main,
+    html.game-page-transition.game-page-leaving body > main {
+        animation: none;
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    html.game-page-transition button:not(:disabled):active {
+        scale: 1;
     }
 }

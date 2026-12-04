@@ -60,8 +60,8 @@
         "effects": {
           "ECO": -3,
           "HAP": 2,
-          "ENV": 8,
-          "SEC": 6
+          "ENV": 6,
+          "SEC": 5
         }
       },
       {
@@ -88,10 +88,10 @@
           }
         },
         "effects": {
-          "ECO": 12,
-          "HAP": 7,
+          "ECO": 8,
+          "HAP": 6,
           "ENV": -3,
-          "SEC": -8
+          "SEC": -7
         }
       }
     ]
@@ -126,7 +126,7 @@
         },
         "effects": {
           "ECO": -3,
-          "HAP": 8,
+          "HAP": 6,
           "ENV": 0,
           "SEC": 0
         }
@@ -192,10 +192,10 @@
           }
         },
         "effects": {
-          "ECO": 9,
+          "ECO": 8,
           "HAP": 3,
-          "ENV": -12,
-          "SEC": -3
+          "ENV": -6,
+          "SEC": -2
         }
       },
       {
@@ -224,7 +224,7 @@
         "effects": {
           "ECO": -6,
           "HAP": 2,
-          "ENV": 12,
+          "ENV": 8,
           "SEC": 3
         }
       }
@@ -326,9 +326,9 @@
           }
         },
         "effects": {
-          "ECO": -5,
+          "ECO": -4,
           "HAP": 6,
-          "ENV": 9,
+          "ENV": 7,
           "SEC": 0
         }
       },
@@ -358,7 +358,7 @@
         "effects": {
           "ECO": -3,
           "HAP": 3,
-          "ENV": 7,
+          "ENV": 6,
           "SEC": 0
         }
       }
@@ -396,7 +396,7 @@
           "ECO": -5,
           "HAP": -2,
           "ENV": 0,
-          "SEC": 10
+          "SEC": 8
         }
       },
       {
@@ -423,10 +423,10 @@
           }
         },
         "effects": {
-          "ECO": 12,
-          "HAP": 6,
+          "ECO": 8,
+          "HAP": 5,
           "ENV": -2,
-          "SEC": -12
+          "SEC": -8
         }
       }
     ]
@@ -500,67 +500,97 @@
   },
   {
     "id": 8,
-    "title": "Guns or Welfare",
-    "description": "Finland must divide limited public resources between national defence and social welfare. Both priorities matter, but expanding one can constrain the other.",
+    "title": "National Defence Investment",
+    "description": "In this simulated scenario, Finland must maintain national security while facing economic difficulties and limited public resources. Your government must balance continued military assistance to Ukraine, domestic defence investment, and economic recovery.",
     "choices": [
       {
         "id": "A",
-        "text": "Increase Defence Spending",
+        "text": "Continue Military Assistance to Ukraine",
         "analysis": {
-          "summary": "Increase defence investment in equipment, preparedness, and military capabilities.",
+          "summary": "Maintain military assistance to Ukraine to support European security and international defence cooperation.",
           "benefits": [
-            "Can strengthen national readiness and deterrence.",
-            "Supports the ability to respond to changing regional security threats."
+            "May strengthen cooperation with allies.",
+            "May support regional security and collective defence efforts."
           ],
           "risks": [
-            "Places substantial pressure on public finances.",
-            "May require postponing welfare improvements or other domestic spending."
+            "Limits funds available for domestic priorities.",
+            "May increase public concerns about competing spending needs."
           ]
         },
         "outcome": {
-          "summary": "More defence investment significantly strengthens military preparedness and deterrence. The programme imposes a heavy budget cost and limits resources available for welfare priorities.",
+          "summary": "Continued assistance supports international defence cooperation in the simulation, while placing pressure on public finances.",
           "impacts": {
-            "ECO": "Procurement and readiness spending draw heavily on available public funds.",
-            "HAP": "Fewer resources for domestic services and welfare reduce immediate public satisfaction.",
-            "ENV": "The game assigns no direct environmental change to this defence spending decision.",
-            "SEC": "Improved equipment, training, and readiness substantially raise national defence capability."
+            "ECO": "Continued spending limits resources for economic recovery.",
+            "HAP": "Competing spending priorities and concerns about domestic services reduce simulated public satisfaction.",
+            "ENV": "No direct environmental change is modelled.",
+            "SEC": "International defence cooperation strengthens simulated security."
           }
         },
         "effects": {
-          "ECO": -7,
-          "HAP": -6,
+          "ECO": -8,
+          "HAP": -2,
           "ENV": 0,
-          "SEC": 12
+          "SEC": 5
         }
       },
       {
         "id": "B",
-        "text": "Prioritize Welfare Spending",
+        "text": "Invest in Domestic Defence Technology",
         "analysis": {
-          "summary": "Give greater priority to healthcare, social support, and other welfare services within the available budget.",
+          "summary": "Redirect part of military assistance funding towards domestic defence research and industrial capacity.",
           "benefits": [
-            "Can improve daily wellbeing and support people facing hardship.",
-            "Reinforces access to essential public services."
+            "May support skilled employment and innovation.",
+            "May strengthen domestic defence capabilities and export potential."
           ],
           "risks": [
-            "Leaves less fiscal room for defence upgrades and preparedness.",
-            "Security capabilities may develop more slowly as regional risks evolve."
+            "Expanded production may increase environmental pressure.",
+            "Reduced assistance may affect international cooperation; investments take time to mature."
           ]
         },
         "outcome": {
-          "summary": "Prioritising welfare delivers immediate benefits to residents but leaves less room for defence investment. The government faces a fiscal cost while security readiness falls in the game.",
+          "summary": "Domestic investment supports skilled employment and defence capabilities in the simulation, but increases environmental pressure and may affect international cooperation.",
           "impacts": {
-            "ECO": "Expanded welfare commitments consume public resources and weaken the short-term budget position.",
-            "HAP": "Better access to healthcare and social support substantially improves everyday wellbeing.",
-            "ENV": "No direct environmental change is modelled from the spending allocation.",
-            "SEC": "Postponed defence upgrades reduce preparedness relative to the security needs assumed by the scenario."
+            "ECO": "Industrial investment supports economic activity.",
+            "HAP": "Skilled employment improves simulated public welfare.",
+            "ENV": "Expanded production increases environmental pressure.",
+            "SEC": "Domestic capabilities improve security, partly offset by reduced external cooperation."
           }
         },
         "effects": {
-          "ECO": -3,
-          "HAP": 9,
+          "ECO": 1,
+          "HAP": 2,
+          "ENV": -2,
+          "SEC": 3
+        }
+      },
+      {
+        "id": "C",
+        "text": "Prioritize Economic Recovery",
+        "analysis": {
+          "summary": "Reduce military assistance and redirect resources towards employment, economic recovery and public services.",
+          "benefits": [
+            "May support employment and domestic demand.",
+            "May improve access to public services."
+          ],
+          "risks": [
+            "May weaken international defence cooperation.",
+            "Could increase long-term security vulnerabilities."
+          ]
+        },
+        "outcome": {
+          "summary": "Redirected spending supports economic recovery and welfare in the simulation, while reduced external assistance may weaken collective security.",
+          "impacts": {
+            "ECO": "Domestic spending supports economic recovery.",
+            "HAP": "Employment and public services improve simulated welfare.",
+            "ENV": "No direct environmental change is modelled.",
+            "SEC": "Reduced defence cooperation increases simulated security risks."
+          }
+        },
+        "effects": {
+          "ECO": 4,
+          "HAP": 2,
           "ENV": 0,
-          "SEC": -7
+          "SEC": -5
         }
       }
     ]
@@ -595,7 +625,7 @@
         },
         "effects": {
           "ECO": 3,
-          "HAP": -8,
+          "HAP": -7,
           "ENV": 0,
           "SEC": 0
         }
@@ -661,10 +691,10 @@
           }
         },
         "effects": {
-          "ECO": 9,
+          "ECO": 6,
           "HAP": 5,
-          "ENV": -8,
-          "SEC": 4
+          "ENV": -6,
+          "SEC": 3
         }
       },
       {
@@ -693,7 +723,7 @@
         "effects": {
           "ECO": -5,
           "HAP": 3,
-          "ENV": 9,
+          "ENV": 7,
           "SEC": 0
         }
       }

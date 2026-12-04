@@ -34,6 +34,34 @@ function renderVictoryGoals(game) {
 }
 
 
+// Victory goals remain available in every round, without taking up space.
+const victoryPanel = document.getElementById("victory-goals");
+const victoryToggle = document.getElementById("victory-toggle");
+const victoryDetails = document.getElementById("victory-details");
+const victoryHint = victoryToggle.querySelector(".victory-toggle-hint");
+
+function setVictoryExpanded(expanded) {
+    victoryPanel.classList.toggle("is-expanded", expanded);
+    victoryToggle.setAttribute("aria-expanded", String(expanded));
+    victoryDetails.setAttribute("aria-hidden", String(!expanded));
+    victoryDetails.inert = !expanded;
+    victoryHint.textContent = expanded ? "Hide details" : "View details";
+}
+
+function initializeVictoryPanel(round) {
+    victoryPanel.classList.add("is-initializing");
+    setVictoryExpanded(Number(round) === 1);
+    // Apply the initial layout before enabling transitions.
+    void victoryDetails.offsetHeight;
+    victoryPanel.classList.remove("is-initializing");
+    victoryToggle.disabled = false;
+}
+
+victoryToggle.addEventListener("click", () => {
+    setVictoryExpanded(victoryToggle.getAttribute("aria-expanded") !== "true");
+});
+
+
 let currentRound = null;
 let decisionSubmitted = false;
 let selectedChoiceId = null;
@@ -59,18 +87,21 @@ function renderIndicators(game) {
     container.replaceChildren();
 
     const rules = difficultyRules[game.difficulty];
+    const warningMargin = 10; // Display-only warning, in indicator points.
 
-    for (const [code, value] of Object.entries(
-        game.indicators
-    )) {
-        const limit = code === "SEC"
-            ? rules.secLimit
-            : rules.limit;
+    // Keep the display order consistent with the Consequence screen.
+    for (const code of ["ECO", "HAP", "ENV", "SEC"]) {
+        const value = game.indicators[code];
 
         const item = document.createElement("div");
         item.className = "mini-indicator";
+        item.dataset.indicator = code;
 
-        
+        // Use the same limits as the Victory Conditions panel.
+        const limit = rules ? (code === "SEC" ? rules.secLimit : rules.limit) : null;
+        const nearLimit = limit !== null && value <= limit + warningMargin;
+        item.classList.toggle("is-at-risk", nearLimit);
+
         const header = document.createElement("div");
         header.className = "mini-indicator-header";
 
@@ -80,13 +111,34 @@ function renderIndicators(game) {
         icon.className = "indicator-icon";
 
         const label = document.createElement("span");
-        label.textContent = `${code}: ${value}`;
+        label.className = "mini-indicator-label";
+
+        const name = document.createElement("span");
+        name.className = "mini-indicator-name";
+        name.textContent = `${code}:`;
+
+        const score = document.createElement("span");
+        score.className = "mini-indicator-value";
+        score.textContent = String(value);
+
+        label.append(name, document.createTextNode(" "), score);
 
         header.append(icon, label);
 
+        if (nearLimit) {
+            const warning = document.createElement("span");
+            warning.className = "indicator-risk-warning";
+            warning.textContent = "⚠";
+            warning.setAttribute("role", "img");
+            const warningText = `Warning: ${code} is near or below the Game Over limit (${limit}).`;
+            warning.setAttribute("aria-label", warningText);
+            warning.title = warningText;
+            header.appendChild(warning);
+        }
 
         const track = document.createElement("div");
         track.className = "mini-track";
+        track.setAttribute("aria-hidden", "true");
 
         const fill = document.createElement("div");
         fill.className = "mini-fill";
@@ -146,7 +198,7 @@ async function submitChoice(choiceId, button) {
         console.log("Decision result:", result);
 
         // Navigate to Consequence Screen
-        window.location.href = "/consequence";
+        window.navigateTo("/consequence");
 
     } catch (error) {
         message.textContent = error.message;
@@ -180,16 +232,42 @@ function renderChoices(choices) {
 
     confirmButton.disabled = true;
     confirmButton.textContent = "Confirm Decision";
+    document.getElementById("policy-preview").hidden = true;
+    message.textContent = "";
 
     for (const choice of choices) {
         const button = document.createElement("button");
 
         button.type = "button";
         button.className = "policy-button";
-        button.textContent = `${choice.id}. ${choice.text}`;
+        button.setAttribute("aria-pressed", "false");
+
+        // Separate the option badge, policy title and selection indicator.
+        const badge = document.createElement("span");
+        badge.className = "policy-letter";
+        badge.textContent = choice.id;
+
+        const content = document.createElement("span");
+        content.className = "policy-card-content";
+
+        const title = document.createElement("span");
+        title.className = "policy-card-title";
+        title.textContent = choice.text;
+
+        const status = document.createElement("span");
+        status.className = "policy-card-status";
+        status.textContent = "Selected policy";
+        status.setAttribute("aria-hidden", "true");
+
+        const check = document.createElement("span");
+        check.className = "policy-card-check";
+        check.setAttribute("aria-hidden", "true");
+
+        content.append(title, status);
+        button.append(badge, content, check);
 
         button.addEventListener("click", () => {
-            if (decisionSubmitted) {
+            if (decisionSubmitted || selectedButton === button) {
                 return;
             }
 
@@ -197,10 +275,12 @@ function renderChoices(choices) {
             document.querySelectorAll(".policy-button")
                 .forEach((item) => {
                     item.classList.remove("selected");
+                    item.setAttribute("aria-pressed", "false");
                 });
 
             // Highlight the selected policy
             button.classList.add("selected");
+            button.setAttribute("aria-pressed", "true");
 
             // Remember the selection
             selectedChoiceId = choice.id;
@@ -211,8 +291,9 @@ function renderChoices(choices) {
             confirmButton.textContent =
                 `Confirm Decision — Option ${choice.id}`;
 
-            message.textContent =
-                `Selected: ${choice.id}. ${choice.text}`;
+            // The card and confirmation button already show the selection.
+            // Keep the status message for processing and errors only.
+            message.textContent = "";
 
             // Show qualitative analysis without revealing effects.
             renderPolicyAnalysis(choice);
@@ -234,7 +315,7 @@ function renderPolicyAnalysis(choice) {
     const analysis = choice.analysis || {};
 
     document.getElementById("preview-title").textContent =
-        `Policy Analysis — ${choice.id}. ${choice.text}`;
+        `Policy Analysis — Option ${choice.id}`;
 
     document.getElementById("preview-summary").textContent =
         analysis.summary || "Analysis is being prepared for this policy.";
@@ -261,6 +342,11 @@ function renderPolicyAnalysis(choice) {
     }
 
     panel.hidden = false;
+
+    // Replay the short reveal when switching between policies.
+    panel.classList.remove("is-revealing");
+    void panel.offsetWidth;
+    panel.classList.add("is-revealing");
 }
 
 function setCountryBackground(country) {
@@ -344,8 +430,9 @@ if (selectedCountry) {
         document.getElementById("round-display").innerHTML =
             `Round <span class="current-round">${game.round}</span> / 10`;
 
-        document.getElementById("difficulty-display")
-            .textContent = game.difficulty.toUpperCase();
+        const difficultyDisplay = document.getElementById("difficulty-display");
+        difficultyDisplay.textContent = game.difficulty.toUpperCase();
+        difficultyDisplay.dataset.difficulty = game.difficulty;
 
         document.getElementById("phase-display")
             .textContent = getPhase(game.round);
@@ -365,10 +452,12 @@ if (selectedCountry) {
         // Display Game Over conditions
         const rules = difficultyRules[game.difficulty];
 
-        document.getElementById("goal-limits").textContent =
-            `Game Over: ECO/HAP/ENV ≤ ${rules.limit} · ` +
-            `SEC ≤ ${rules.secLimit}`;
+        document.getElementById("goal-limits").innerHTML =
+            `<strong>Game Over:</strong> ECO/HAP/ENV ` +
+            `<strong>≤ ${rules.limit}</strong> · SEC ` +
+            `<strong>≤ ${rules.secLimit}</strong>`;
 
+        initializeVictoryPanel(game.round);
         renderChoices(scenario.choices);
 
         console.log("Scenario loaded:", scenario);
@@ -383,7 +472,7 @@ document.getElementById("menu-button")
         if (window.confirm("Return to Main Menu?")) {
             sessionStorage.removeItem("game_id");
             sessionStorage.removeItem("last_decision");
-            window.location.href = "/";
+            window.navigateTo("/");
         }
     });
 

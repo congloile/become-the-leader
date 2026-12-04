@@ -93,7 +93,7 @@ difficultyInputs.forEach((input) => {
 
 // Back to Main Menu
 backButton.addEventListener("click", () => {
-    window.location.href = "/";
+    window.navigateTo("/");
 });
 
 // Start a new game through Flask API
@@ -148,7 +148,7 @@ setupForm.addEventListener("submit", async (event) => {
         console.log("Game created:", result);
 
         // Go to Game Decision page
-        window.location.href = "/decision";
+        window.navigateTo("/decision");
 
     } catch (error) {
         isStarting = false;

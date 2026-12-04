@@ -255,13 +255,13 @@ document.getElementById("menu-button")
 
         if (confirmed) {
             sessionStorage.removeItem("game_id");
-            window.location.href = "/";
+            window.navigateTo("/");
         }
     });
 
 document.getElementById("begin-button")
     .addEventListener("click", () => {
-        window.location.href = "/decision";
+        window.navigateTo("/decision");
     });
 
 loadDashboard();

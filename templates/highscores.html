@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="game-page-transition">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>High Scores - Become the Leader</title>
+    <title>Leaderboard - Become the Leader</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,6 +23,7 @@
       href="{{ url_for('static', filename='highscores.css') }}"
     />
 
+    <script src="{{ url_for('static', filename='transition.js') }}" defer></script>
     <script
       src="{{ url_for('static', filename='highscores.js') }}"
       defer
@@ -32,42 +33,60 @@
   <body>
     <main class="highscores-container">
       <header class="highscores-header">
-        <h1>HIGH SCORES</h1>
-        <p>Top 10 victories by country and difficulty.</p>
+        <h1>LEADERBOARD</h1>
+        <p>Top 10 victories by nation and difficulty.</p>
       </header>
 
       <section class="highscores-panel">
         <div class="highscores-filters">
-          <div>
-            <label for="country-select">Country</label>
-            <select id="country-select">
-              <option value="finland">Finland</option>
-              <option value="singapore">
-                Singapore
-              </option>
-              <option value="newzealand">
-                New Zealand
-              </option>
-            </select>
-          </div>
+          <fieldset class="filter-group">
+            <legend>Nation</legend>
+            <div class="filter-options nation-options">
+              <label class="filter-option">
+                <input type="radio" name="country" value="finland" checked />
+                <span class="filter-card"><span class="nation-flag" aria-hidden="true">🇫🇮</span>Finland</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="country" value="newzealand" />
+                <span class="filter-card"><span class="nation-flag" aria-hidden="true">🇳🇿</span>New Zealand</span>
+              </label>
+              <label class="filter-option">
+                <input type="radio" name="country" value="singapore" />
+                <span class="filter-card"><span class="nation-flag" aria-hidden="true">🇸🇬</span>Singapore</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="filter-group">
+            <legend>Difficulty</legend>
+            <div class="filter-options difficulty-options">
+              <label class="filter-option difficulty-easy">
+                <input type="radio" name="difficulty" value="easy" checked />
+                <span class="filter-card">Easy</span>
+              </label>
+              <label class="filter-option difficulty-medium">
+                <input type="radio" name="difficulty" value="medium" />
+                <span class="filter-card">Medium</span>
+              </label>
+              <label class="filter-option difficulty-hard">
+                <input type="radio" name="difficulty" value="hard" />
+                <span class="filter-card">Hard</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
 
-          <div>
-            <label for="difficulty-select">Difficulty</label>
-            <select id="difficulty-select">
-              <option value="easy">Easy</option>
-              <option value="medium">Medium</option>
-              <option value="hard">Hard</option>
-            </select>
-          </div>
+        <div class="leaderboard-heading">
+          <h2><span id="ranking-country">Finland</span><span class="ranking-separator" aria-hidden="true"> · </span><span id="ranking-difficulty" class="difficulty-easy">Easy</span></h2>
+          <span class="ranking-limit">TOP 10</span>
         </div>
 
         <div class="table-wrapper">
-          <table class="highscores-table">
+          <table class="highscores-table" aria-label="Leaderboard" aria-busy="true">
             <thead>
               <tr>
-                <th>Rank</th>
-                <th>Player</th>
-                <th>Score</th>
+                <th scope="col">Rank</th>
+                <th scope="col">Player</th>
+                <th scope="col">Score</th>
               </tr>
             </thead>
             <tbody id="scores-body"></tbody>

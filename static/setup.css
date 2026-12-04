@@ -497,6 +497,24 @@ body.setup-page {
     height: 1px;
 }
 
+/* Economy */
+.victory-goal:nth-child(1) .victory-goal-icon,
+.victory-goal:nth-child(1) .victory-goal-label {
+    color: #ffce65;
+}
+
+/* Happiness */
+.victory-goal:nth-child(2) .victory-goal-icon,
+.victory-goal:nth-child(2) .victory-goal-label {
+    color: #e8a4b8;
+}
+
+/* Environment */
+.victory-goal:nth-child(3) .victory-goal-icon,
+.victory-goal:nth-child(3) .victory-goal-label {
+    color: #81c995;
+}
+
 @media (max-width: 700px) {
     .country-grid,
     .difficulty-grid {

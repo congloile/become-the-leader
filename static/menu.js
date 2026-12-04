@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (newGameButton) {
         newGameButton.addEventListener("click", () => {
-            window.location.href = "/setup";
+            window.navigateTo("/setup");
         });
     } else {
         console.error("New Game button not found!");
@@ -17,10 +17,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (highScoresButton) {
         highScoresButton.addEventListener("click", () => {
-            window.location.href = "/highscores";
+            window.navigateTo("/highscores");
         });
     } else {
         console.error("High Scores button not found!");
     }
 
+    // About button
+    const aboutButton = document.getElementById("about");
+
+    if (aboutButton) {
+        aboutButton.addEventListener("click", () => {
+            window.navigateTo("/about");
+        });
+    } else {
+        console.error("About button not found!");
+    }
+
+    // How to Play button
+    const howToPlayButton = document.getElementById("how-to-play");
+
+    if (howToPlayButton) {
+        howToPlayButton.addEventListener("click", () => {
+            window.navigateTo("/how-to-play");
+        });
+    } else {
+        console.error("How to Play button not found!");
+    }
 });

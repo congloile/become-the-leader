@@ -248,6 +248,14 @@ def high_scores():
         "scores": scores
     }), 200
 
+@app.route("/about", methods=["GET"])
+def about_page():
+    return render_template("about.html")
+
+@app.route("/how-to-play", methods=["GET"])
+def how_to_play_page():
+    return render_template("how_to_play.html")
+
 if __name__ == "__main__":
     app.run(debug=True)
 

@@ -2,147 +2,168 @@
    BECOME THE LEADER — RESULTS SCREEN
    ======================================== */
 
-/* Main layout and page heading */
+.results-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+/* Match the country artwork used in Decision and Consequence. */
+.results-page.has-country-background::before {
+    content: "";
+    position: fixed;
+    inset: -12px;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(12, 23, 38, .60), rgba(12, 23, 38, .75)), var(--results-background);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(8px);
+}
+
 .results-container {
+    --gold: #f5d38b;
+    --eco: #ffce65;
+    --hap: #e8a4b8;
+    --env: #81c995;
+    --sec: #91bce8;
+    --positive: #7edba1;
+    --negative: #f08d95;
+    position: relative;
+    z-index: 1;
     max-width: 1000px;
     margin: 0 auto;
-    padding: 40px 24px 70px;
+    padding: 40px 24px 60px;
     font-family: "Inter", Arial, sans-serif;
 }
 
-.results-header {
-    margin-bottom: 30px;
-    text-align: center;
+.results-container [hidden] { display: none !important; }
+.results-header { margin-bottom: 28px; text-align: center; }
+.results-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: #f0f2f6;
+    font-weight: 600;
+    font-size: 16px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .65);
 }
+.results-country { display: flex; align-items: center; gap: 10px; }
+#country-flag { font-size: 25px; line-height: 1; }
+#difficulty-display { font-weight: 700; }
+#difficulty-display.difficulty-easy { color: #81c995; }
+#difficulty-display.difficulty-medium { color: #eac36d; }
+#difficulty-display.difficulty-hard { color: #f08d95; }
 
 .results-header h1 {
-    margin: 0 0 16px;
-    color: #f5d38b;
+    margin: 0 0 18px;
+    color: var(--gold);
     font-family: "Cinzel", Georgia, serif;
     font-size: clamp(26px, 4vw, 38px);
     font-weight: 700;
     line-height: 1.25;
 }
-
 #result-title {
-    margin: 0 0 12px;
-    color: #f5d38b;
-    font-family: "Inter", Arial, sans-serif;
-    font-size: clamp(26px, 3vw, 32px);
-    font-weight: 550;
+    margin: 0;
+    color: var(--gold);
+    font-size: clamp(30px, 4.5vw, 44px);
+    font-weight: 700;
+    letter-spacing: 1px;
     line-height: 1.3;
 }
-
+#result-title.result-defeat, #result-title.result-game-over { color: var(--negative); }
+#result-title.result-reveal { animation: resultReveal .4s ease-out both; }
 #result-description {
-    margin: 0;
+    max-width: 650px;
+    margin: 12px auto 0;
     color: #d3dce6;
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.6;
+}
+#result-description:empty, #result-reason:empty, #result-error:empty { display: none; }
+
+/* Victory-only score, centred below the outcome. */
+#score-panel { margin: 22px auto 0; }
+#score-heading {
+    margin: 0 0 4px;
+    color: #d3dce6;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+}
+#final-score {
+    margin: 0;
+    color: var(--gold);
+    font-size: clamp(46px, 7vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.results-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-/* Shared result panels */
+/* One panel combines final scores and their corresponding goals. */
 .result-panel {
-    margin-bottom: 24px;
     padding: 28px;
-    background: #223449;
-    border: 1px solid #42566e;
+    background: rgba(27, 45, 66, .94);
+    border: 1px solid rgba(171, 194, 218, .32);
     border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .04);
 }
-
-.result-panel[hidden] {
-    display: none;
-}
-
 .result-panel h2 {
-    margin: 0 0 18px;
-    color: #f5d38b;
+    margin: 0 0 8px;
+    color: var(--gold);
     font-size: clamp(20px, 2.5vw, 24px);
     font-weight: 700;
     line-height: 1.4;
 }
-
-/* Indicators and victory goals */
-.result-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 13px 0;
-    border-bottom: 1px solid #42566e;
-    color: #f1f4fa;
-    font-size: 15px;
-    line-height: 1.5;
+.result-indicator { padding: 17px 0; border-bottom: 1px solid rgba(130, 155, 180, .25); }
+.result-indicator:last-child { padding-bottom: 0; border-bottom: 0; }
+.indicator-eco { --indicator-color: var(--eco); }
+.indicator-hap { --indicator-color: var(--hap); }
+.indicator-env { --indicator-color: var(--env); }
+.indicator-sec { --indicator-color: var(--sec); }
+.indicator-heading, .indicator-details, .indicator-label { display: flex; align-items: center; }
+.indicator-heading, .indicator-details { justify-content: space-between; gap: 10px; }
+.indicator-label { gap: 10px; color: var(--indicator-color); font-weight: 600; }
+.result-indicator-icon { display: block; width: 32px; height: 32px; flex: 0 0 32px; object-fit: contain; }
+.indicator-value { color: #f1f4fa; font-size: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.indicator-value span { color: #bac9d8; font-size: 13px; font-weight: 400; }
+.result-track { height: 9px; margin: 10px 0 8px; border-radius: 999px; overflow: hidden; background: #101d2d; }
+.result-fill {
+    width: var(--final-width);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--indicator-color);
+    animation: resultBarFill 800ms ease-out var(--indicator-delay) both;
 }
+.limit-reached .result-fill { background: var(--negative); }
+.indicator-details { color: #bac9d8; font-size: 13px; line-height: 1.5; }
+.goal-status { font-size: 12px; font-weight: 700; letter-spacing: .3px; text-align: right; animation: goalReveal 200ms ease-out calc(var(--indicator-delay) + 600ms) both; }
+.goal-met { color: var(--positive); }
+.goal-missed { color: var(--negative); }
+#result-reason { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid #42566e; color: #f0b0b0; font-size: 14px; line-height: 1.6; }
+#result-error { margin: 20px 0; color: #ff9999; line-height: 1.6; text-align: center; }
 
-.result-row:last-child {
-    border-bottom: 0;
-}
+@keyframes resultReveal { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes resultBarFill { from { width: 0; } to { width: var(--final-width); } }
+@keyframes goalReveal { from { opacity: 0; } to { opacity: 1; } }
 
-.result-row strong {
-    flex-shrink: 0;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-.goal-met {
-    color: #7edba1;
-}
-
-.goal-missed {
-    color: #ff9999;
-}
-
-#result-reason {
-    margin: 18px 0 0;
-    color: #f5d38b;
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-#result-reason:empty {
-    display: none;
-}
-
-/* Compact final score card */
-#score-panel:not([hidden]) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-}
-
-#score-panel h2 {
-    margin: 0;
-}
-
-#final-score {
-    margin: 0;
-    color: #f5d38b;
-    font-size: clamp(32px, 4vw, 40px);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.2;
-}
-
-/* Status and navigation */
-#result-error {
-    margin: 0 0 20px;
-    color: #ff9999;
-    line-height: 1.6;
-    text-align: center;
-}
-
-#result-error:empty {
-    display: none;
-}
-
-.result-actions {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    margin-top: 30px;
-}
-
+/* Existing navigation styling and page transitions. */
+.result-actions { display: flex; justify-content: space-between; gap: 20px; margin-top: 28px; }
 .result-actions button {
     padding: 15px 30px;
     border: 1px solid transparent;
@@ -151,68 +172,28 @@
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease,
-                color 0.2s ease,
-                border-color 0.2s ease;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
+#menu-button { background: #42566e; color: #fff; }
+#menu-button:hover:not(:disabled) { background: transparent; color: #a9bdd3; border-color: #42566e; }
+#retry-button { background: #e9bd63; color: #142032; border-color: #e9bd63; }
+#retry-button:hover:not(:disabled) { background: #142032; color: #e9bd63; }
+.result-actions button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-#menu-button {
-    background: #42566e;
-    color: #ffffff;
-}
-
-#menu-button:hover:not(:disabled) {
-    background: transparent;
-    color: #a9bdd3;
-    border-color: #42566e;
-}
-
-#retry-button {
-    background: #e9bd63;
-    color: #142032;
-    border-color: #e9bd63;
-}
-
-#retry-button:hover:not(:disabled) {
-    background: #142032;
-    color: #e9bd63;
-}
-
-.result-actions button:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 3px;
-}
-
-#result-description:empty {
-    display: none;
-}
-
-/* Security requirement */
-
-.security-requirement-title {
-    margin: 24px 0 4px;
-    color: #f5d38b;
-    font-size: 17px;
-    font-weight: 600;
-}
-
-/* Responsive layout */
 @media (max-width: 700px) {
-    .results-container {
-        padding: 25px 18px 50px;
-    }
-
-    .result-panel {
-        padding: 20px;
-    }
-
-    .result-row {
-        gap: 10px;
-        font-size: 14px;
-    }
-
-    .result-actions button {
-        flex: 1;
-        padding: 15px 12px;
-    }
+    .results-container { padding: 25px 18px 50px; }
+    .result-panel { padding: 20px; }
+    .results-hud { font-size: 14px; margin-bottom: 20px; }
+    #country-flag { font-size: 21px; }
+    .result-actions button { flex: 1; padding: 15px 12px; }
+}
+@media (max-width: 360px) {
+    .result-panel { padding: 16px; }
+    .indicator-details { font-size: 12px; }
+    .goal-status { font-size: 11px; }
+    .indicator-label { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #result-title.result-reveal, .result-fill, .goal-status { animation: none; }
+    .result-actions button { transition: none; }
 }

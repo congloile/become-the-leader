@@ -2,6 +2,17 @@
    BECOME THE LEADER — CONSEQUENCE SCREEN
    ======================================== */
 
+/* Shared indicator and difficulty colours */
+.consequence-container {
+    --eco-color: #ffce65;
+    --hap-color: #e8a4b8;
+    --env-color: #81c995;
+    --sec-color: #91bce8;
+    --easy-color: #81c995;
+    --medium-color: #eac36d;
+    --hard-color: #f08d95;
+}
+
 /* Main layout and page heading */
 .consequence-container {
     max-width: 1000px;
@@ -29,6 +40,30 @@
     color: #d3dce6;
     font-size: 16px;
 }
+
+/* Round and difficulty metadata */
+#round-display .round-progress {
+    color: #f5d38b;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+#round-display .round-current {
+    font-weight: 700;
+}
+
+#round-display .meta-separator {
+    color: #a9bdd3;
+    margin: 0 6px;
+}
+
+.consequence-container .difficulty-label {
+    font-weight: 600;
+}
+
+.consequence-container .difficulty-easy { color: var(--easy-color); }
+.consequence-container .difficulty-medium { color: var(--medium-color); }
+.consequence-container .difficulty-hard { color: var(--hard-color); }
 
 /* Shared card styling */
 .consequence-panel,
@@ -71,7 +106,7 @@
 }
 
 #difficulty-note {
-    margin: 0;
+    margin: 8px 0 0;
     font-size: 15px;
 }
 
@@ -111,6 +146,29 @@
 
 .impact-table tbody tr:last-child td {
     border-bottom: 0;
+}
+
+/* Keep icon and indicator name together */
+.impact-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.impact-indicator-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex: 0 0 28px;
+}
+
+.impact-indicator-icon[hidden] {
+    display: none;
+}
+
+.impact-table .after-value {
+    font-weight: 600;
 }
 
 .positive {
@@ -243,6 +301,11 @@
     margin-right: 6px;
 }
 
+#outcome-details .indicator-eco { color: var(--eco-color); }
+#outcome-details .indicator-hap { color: var(--hap-color); }
+#outcome-details .indicator-env { color: var(--env-color); }
+#outcome-details .indicator-sec { color: var(--sec-color); }
+
 /* Indicator result reveal */
 
 @keyframes impactReveal {
@@ -273,8 +336,29 @@
     animation-delay: 0.21s;
 }
 
+/* A single soft colour pulse while the After value changes. */
+@keyframes impactPositiveFlash {
+    0% { background-color: rgba(126, 219, 161, 0.18); color: #7edba1; }
+    100% { background-color: transparent; color: #f1f4fa; }
+}
+
+@keyframes impactNegativeFlash {
+    0% { background-color: rgba(255, 153, 153, 0.18); color: #ff9999; }
+    100% { background-color: transparent; color: #f1f4fa; }
+}
+
+.impact-table .after-value.flash-positive {
+    animation: impactPositiveFlash 1s ease-out;
+}
+
+.impact-table .after-value.flash-negative {
+    animation: impactNegativeFlash 1s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .impact-table tbody tr {
+    .impact-table tbody tr,
+    .impact-table .after-value.flash-positive,
+    .impact-table .after-value.flash-negative {
         animation: none;
     }
 }
@@ -301,4 +385,53 @@
         flex: 1;
         padding: 15px 12px;
     }
+}
+
+
+/* ========================================
+   COUNTRY BACKGROUND — CONSEQUENCE SCREEN
+   ======================================== */
+
+/* Keep the artwork fixed behind the existing page-transition content. */
+body.consequence-country-background {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+body.consequence-country-background::before {
+    content: "";
+    position: fixed;
+    inset: -16px;
+    z-index: -1;
+    background-image:
+        linear-gradient(
+            rgba(12, 23, 38, 0.65),
+            rgba(12, 23, 38, 0.75)
+        ),
+        var(--country-background, none);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+body.consequence-country-background .consequence-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Match Decision's panel treatment while preserving contrast. */
+body.consequence-country-background .consequence-panel {
+    background: rgba(27, 45, 66, 0.94);
+    border: 1px solid rgba(171, 194, 218, 0.32);
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* The warning panel keeps its existing dedicated warning colours. */
+body.consequence-country-background .consequence-header p {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
 }
