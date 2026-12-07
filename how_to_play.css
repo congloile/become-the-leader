@@ -1,0 +1,219 @@
+/* ========================================
+   BECOME THE LEADER — HOW TO PLAY SCREEN
+   ======================================== */
+
+/* Main layout and page heading */
+.how-to-play-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px 70px;
+}
+
+.how-to-play-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.how-to-play-header .game-logo-image {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+}
+
+.how-to-play-header h1 {
+    margin: 0 0 16px;
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.25;
+}
+
+.how-to-play-header p {
+    margin: 0;
+    color: #d3dce6;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Information panels — same theme as the results screen */
+.how-to-play-panel {
+    margin-bottom: 24px;
+    padding: 28px;
+    background: #223449;
+    border: 1px solid #42566e;
+    border-radius: 12px;
+}
+
+.how-to-play-panel h2 {
+    margin: 0 0 18px;
+    color: #f5d38b;
+    font-size: clamp(20px, 2.5vw, 24px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.how-to-play-panel p {
+    margin: 0 0 12px;
+    color: #f1f4fa;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.how-to-play-panel p:last-child {
+    margin-bottom: 0;
+}
+
+/* Lists and highlighted text */
+.how-to-play-panel ul,
+.how-to-play-panel ol {
+    margin: 12px 0 18px;
+    padding-left: 24px;
+    color: #f1f4fa;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.how-to-play-panel li {
+    margin-bottom: 6px;
+}
+
+.how-to-play-panel li::marker {
+    color: #e9bd63;
+}
+
+.how-to-play-panel strong {
+    color: #f5d38b;
+    font-weight: 600;
+}
+
+/* Difficulty levels and game outcomes */
+.how-to-play-panel .difficulty-easy,
+.how-to-play-panel .status-victory {
+    color: #7edba1;
+}
+
+.how-to-play-panel .difficulty-medium {
+    color: #f5d38b;
+}
+
+.how-to-play-panel .difficulty-hard,
+.how-to-play-panel .status-defeat {
+    color: #ff9999;
+}
+
+/* National indicators */
+.indicator-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 0;
+}
+
+.indicator-list > div {
+    position: relative;
+    min-height: 82px;
+    min-width: 0;
+    padding: 16px 16px 16px 80px;
+    background: #1d3043;
+    border: 1px solid #42566e;
+    border-radius: 8px;
+}
+
+.indicator-list .indicator-icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.indicator-list dt {
+    margin-bottom: 6px;
+    color: #f5d38b;
+    font-weight: 600;
+}
+
+.indicator-list dd {
+    margin: 0;
+    color: #f1f4fa;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.how-to-play-panel ul:last-child,
+.how-to-play-panel ol:last-child {
+    margin-bottom: 0;
+}
+
+/* Navigation */
+.how-to-play-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.how-to-play-menu-button,
+.how-to-play-start-button {
+    display: inline-block;
+    padding: 15px 30px;
+    width: 210px;
+    background: #e9bd63;
+    color: #142032;
+    border: 1px solid #e9bd63;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.how-to-play-menu-button {
+    background: #42566e;
+    border-color: #42566e;
+    color: #ffffff;
+}
+
+.how-to-play-menu-button:hover {
+    background: transparent;
+    color: #a9bdd3;
+}
+
+.how-to-play-start-button:hover {
+    background: #142032;
+    color: #e9bd63;
+}
+
+.how-to-play-menu-button:focus-visible,
+.how-to-play-start-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+
+/* Responsive layout */
+@media (max-width: 700px) {
+    .how-to-play-container {
+        padding: 25px 18px 50px;
+    }
+
+    .how-to-play-panel {
+        padding: 20px;
+    }
+
+    .how-to-play-header .game-logo-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    .indicator-list {
+        grid-template-columns: 1fr;
+    }
+
+    .how-to-play-menu-button,
+    .how-to-play-start-button {
+        width: 100%;
+    }
+}
