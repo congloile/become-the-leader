@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Play - Become the Leader</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='how_to_play.css') }}"
+    />
+  </head>
+
+  <body>
+    <main class="how-to-play-container">
+      <header class="how-to-play-header">
+        <img
+          src="{{ url_for('static', filename='images/game-logo.png') }}"
+          alt="Become the Leader official game emblem"
+          class="game-logo-image"
+        />
+        <h1>HOW TO PLAY</h1>
+        <p>Make decisions. Balance priorities. Lead your nation.</p>
+      </header>
+
+      <section class="how-to-play-panel" aria-labelledby="start-heading">
+        <h2 id="start-heading">1. Start Your Leadership Journey</h2>
+        <p>Choose New Game from the main menu to begin.</p>
+        <ol>
+          <li>Enter your name.</li>
+          <li>Choose your country: Finland, New Zealand or Singapore.</li>
+          <li>Select a difficulty level: Easy, Medium or Hard.</li>
+          <li>Check your nation's starting indicators and victory goals.</li>
+        </ol>
+        <p>
+          Each country has its own challenges, starting conditions and victory
+          goals.
+        </p>
+      </section>
+
+      <section class="how-to-play-panel" aria-labelledby="indicators-heading">
+        <h2 id="indicators-heading">2. Understand Your National Indicators</h2>
+        <p>
+          Your nation's performance is measured by four indicators, each ranging
+          from 0 to 100.
+        </p>
+        <dl class="indicator-list">
+          <div>
+            <dt>
+              <img
+                class="indicator-icon"
+                src="{{ url_for('static', filename='images/icons/ico_eco.png') }}"
+                alt=""
+                width="48"
+                height="48"
+              />
+              Economy (ECO)
+            </dt>
+            <dd>Economic growth, employment and financial stability.</dd>
+          </div>
+          <div>
+            <dt>
+              <img
+                class="indicator-icon"
+                src="{{ url_for('static', filename='images/icons/ico_env.png') }}"
+                alt=""
+                width="48"
+                height="48"
+              />
+              Environment (ENV)
+            </dt>
+            <dd>
+              Environmental quality, natural resources and sustainability.
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <img
+                class="indicator-icon"
+                src="{{ url_for('static', filename='images/icons/ico_hap.png') }}"
+                alt=""
+                width="48"
+                height="48"
+              />
+              Happiness (HAP)
+            </dt>
+            <dd>People's well-being, quality of life and satisfaction.</dd>
+          </div>
+          <div>
+            <dt>
+              <img
+                class="indicator-icon"
+                src="{{ url_for('static', filename='images/icons/ico_sec.png') }}"
+                alt=""
+                width="48"
+                height="48"
+              />
+              Security (SEC)
+            </dt>
+            <dd>National safety, stability and resilience to threats.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="how-to-play-panel" aria-labelledby="decisions-heading">
+        <h2 id="decisions-heading">3. Make Your Decisions</h2>
+        <p>
+          You will face a different national challenge in each of the ten
+          rounds.
+        </p>
+        <ol>
+          <li>Read the scenario and understand the problem.</li>
+          <li>
+            Review the available policy options and their potential benefits and
+            drawbacks.
+          </li>
+          <li>Choose one policy and confirm your decision.</li>
+          <li>
+            Read the consequences and review the updated national indicators.
+          </li>
+          <li>Continue to the next round.</li>
+        </ol>
+        <p>
+          The exact impact on your indicators is not revealed before you confirm
+          your choice. Consider the trade-offs carefully.
+        </p>
+      </section>
+
+      <section class="how-to-play-panel" aria-labelledby="difficulty-heading">
+        <h2 id="difficulty-heading">4. Choose Your Difficulty</h2>
+        <ul>
+          <li>
+            <strong class="difficulty-easy">Easy:</strong> A more forgiving
+            experience for new players.
+          </li>
+          <li>
+            <strong class="difficulty-medium">Medium:</strong> A greater
+            challenge that requires careful planning.
+          </li>
+          <li>
+            <strong class="difficulty-hard">Hard:</strong>
+            Less room for mistakes and a more demanding leadership challenge.
+          </li>
+        </ul>
+        <p>
+          Pay attention to the security requirement for your selected
+          difficulty.
+        </p>
+      </section>
+
+      <section class="how-to-play-panel" aria-labelledby="victory-heading">
+        <h2 id="victory-heading">5. Victory and Defeat</h2>
+        <p>
+          <strong class="status-victory">Victory:</strong> Complete all ten
+          rounds and meet your nation's victory goals, including the applicable
+          security requirement.
+        </p>
+        <p>
+          <strong class="status-defeat">Defeat:</strong> The game ends if any
+          national indicator reaches zero. You also lose if you finish the ten
+          rounds without meeting the required victory conditions.
+        </p>
+        <p>
+          The results screen shows your final indicators and whether you
+          achieved your goals.
+        </p>
+      </section>
+
+      <section class="how-to-play-panel" aria-labelledby="tips-heading">
+        <h2 id="tips-heading">Leadership Tips</h2>
+        <ul>
+          <li>Balance all four indicators instead of focusing on just one.</li>
+          <li>
+            Keep your country's victory goals in mind throughout the game.
+          </li>
+          <li>
+            Consider both benefits and drawbacks before confirming a policy.
+          </li>
+          <li>
+            Think ahead and consider how each decision may affect your nation in
+            the long run.
+          </li>
+        </ul>
+      </section>
+
+      <nav class="how-to-play-actions" aria-label="Page navigation">
+        <a class="how-to-play-menu-button" href="/">Back to Main Menu</a>
+        <a class="how-to-play-start-button" href="/setup">New Game</a>
+      </nav>
+    </main>
+  </body>
+</html>
