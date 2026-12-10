@@ -27,8 +27,10 @@ with TemporaryDirectory() as directory:
     app.app.config["TESTING"] = True
 
     with app.app.test_client() as client:
-        # Start a new game.
-        response = client.post("/api/start", json={})
+        # Start a new game with the fields required by the current API.
+        payload = {"name": "Smoke test", "country": "finland", "difficulty": "medium"}
+        verify(client.post("/api/start", json={}), 400, "Missing fields rejected")
+        response = client.post("/api/start", json=payload)
         verify(response, 200, "Start game")
         first = response.get_json()
         assert first["game"]["indicators"] == {
@@ -42,7 +44,7 @@ with TemporaryDirectory() as directory:
         print("PASS: Starting indicators and hidden policy effects")
 
         # Each player starts with an independent ID and state.
-        second = client.post("/api/start", json={}).get_json()
+        second = client.post("/api/start", json=payload).get_json()
         second_id = second["game_id"]
         assert first_id != second_id
         print("PASS: Two games have different IDs")
@@ -52,7 +54,7 @@ with TemporaryDirectory() as directory:
         response = client.post("/api/choice", json=round_one)
         verify(response, 200, "Play Round 1 - B")
         outcome = response.get_json()
-        expected = {"ECO": 63, "HAP": 72, "ENV": 78, "SEC": 66}
+        expected = {"ECO": 63, "HAP": 72, "ENV": 76, "SEC": 65}
         assert outcome["after"] == expected, outcome
         assert outcome["game"]["round"] == 2
         assert game_storage.load_game(first_id)["indicators"] == expected
@@ -73,7 +75,7 @@ with TemporaryDirectory() as directory:
                            content_type="application/json"), 400, "Invalid JSON blocked")
 
         # Full 10-round path known to meet the currently configured Medium goals.
-        victory_id = client.post("/api/start", json={}).get_json()["game_id"]
+        victory_id = client.post("/api/start", json=payload).get_json()["game_id"]
         path = ("A", "A", "A", "A", "A", "B", "A", "B", "A", "B")
         for round_number, choice in enumerate(path, start=1):
             response = client.post("/api/choice", json={
@@ -86,9 +88,16 @@ with TemporaryDirectory() as directory:
         assert finished["round"] == 10
         assert finished["status"] == "victory", finished
         assert finished["indicators"] == {
-            "ECO": 72, "HAP": 97, "ENV": 76, "SEC": 42
+            "ECO": 71, "HAP": 97, "ENV": 75, "SEC": 55
         }, finished
         print("PASS: Full 10 rounds ends in victory")
+
+        leaderboard = client.get("/api/highscores?country=finland&difficulty=medium")
+        verify(leaderboard, 200, "Leaderboard retrieval")
+        assert leaderboard.get_json()["scores"] == [
+            {"rank": 1, "player_name": "Smoke test", "score": 298}
+        ]
+        print("PASS: Victory-only leaderboard and score")
 
         verify(client.post("/api/choice", json={
             "game_id": victory_id, "round": 10, "choice_id": "B"

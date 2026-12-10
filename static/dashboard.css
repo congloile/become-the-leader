@@ -176,7 +176,7 @@
 
 /* ==========================================================
    UI POLISH: Dashboard buttons + optional Singapore backdrop
-   The backdrop is reused from the AI scenario artwork.
+   The backdrop is reused from the country artwork.
    ========================================================== */
 body.dashboard-page {
     min-height: 100vh;
@@ -186,7 +186,7 @@ body.dashboard-page {
 body.dashboard-page[data-country="singapore"] {
     background-image:
         linear-gradient(rgba(10, 22, 38, .82), rgba(10, 22, 38, .9)),
-        url("images/singapore_scenario_bg.webp");
+        url("images/singapore-bg.webp");
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;

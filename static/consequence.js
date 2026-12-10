@@ -17,7 +17,7 @@ const countryNames = {
   singapore: "Singapore",
 };
 
-// The current icons are WebP; PNG is supported for older asset versions.
+// National indicator icons use the PNG assets shipped with the game.
 const iconDirectory = "/static/images/icons/";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -83,15 +83,9 @@ function createIndicatorLabel(code) {
   icon.height = 28;
 
   const basePath = `${iconDirectory}ico_${code.toLowerCase()}`;
-  // If neither asset exists, keep the readable text label.
-  icon.addEventListener("error", () => {
-    if (icon.getAttribute("src") === `${basePath}.webp`) {
-      icon.src = `${basePath}.png`;
-    } else {
-      icon.hidden = true;
-    }
-  });
-  icon.src = `${basePath}.webp`;
+  // If the asset is unavailable, keep the readable text label.
+  icon.addEventListener("error", () => { icon.hidden = true; });
+  icon.src = `${basePath}.png`;
 
   const label = document.createElement("span");
   label.textContent = indicatorNames[code];
@@ -283,11 +277,9 @@ function showConsequence(result) {
     if (game.status === "victory") {
       message.textContent = "";
     } else {
-      message.textContent = `GAME OVER — ${
-        game.status === "defeat"
-          ? "Victory goals not met."
-          : "An indicator reached its limit."
-      }`;
+      message.textContent = game.status === "defeat"
+        ? "DEFEAT — Victory goals not met."
+        : "GAME OVER — An indicator reached its limit.";
     }
 
     nextButton.textContent = "View Final Results";

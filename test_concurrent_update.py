@@ -8,40 +8,46 @@ from game_storage import (
     update_game_if_unchanged
 )
 
-init_db()
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import game_storage
 
-game_id = save_game(new_game("medium"))
+with TemporaryDirectory() as directory:
+    game_storage.DB_PATH = Path(directory) / "test_game.db"
+    init_db()
 
-# Two requests read the same original state
-request_a = load_game(game_id)
-request_b = load_game(game_id)
+    game_id = save_game(new_game("medium"))
 
-# Request A changes ECO to 63
-updated_a = deepcopy(request_a)
-updated_a["indicators"]["ECO"] = 63
+    # Two requests read the same original state
+    request_a = load_game(game_id)
+    request_b = load_game(game_id)
 
-update_game_if_unchanged(
-    game_id, request_a, updated_a
-)
+    # Request A changes ECO to 63
+    updated_a = deepcopy(request_a)
+    updated_a["indicators"]["ECO"] = 63
 
-print("Request A: PASS")
-
-# Request B tries to overwrite using old data
-updated_b = deepcopy(request_b)
-updated_b["indicators"]["ECO"] = 70
-
-try:
     update_game_if_unchanged(
-        game_id, request_b, updated_b
+        game_id, request_a, updated_a
     )
-    raise AssertionError("Stale update was accepted")
-except ValueError:
-    print("Request B: REJECTED")
 
-# Verify that the first update was preserved
-final_game = load_game(game_id)
+    print("Request A: PASS")
 
-assert final_game["indicators"]["ECO"] == 63
+    # Request B tries to overwrite using old data
+    updated_b = deepcopy(request_b)
+    updated_b["indicators"]["ECO"] = 70
 
-print("Final ECO:", final_game["indicators"]["ECO"])
-print("Concurrency protection: PASS")
+    try:
+        update_game_if_unchanged(
+            game_id, request_b, updated_b
+        )
+        raise AssertionError("Stale update was accepted")
+    except ValueError:
+        print("Request B: REJECTED")
+
+    # Verify that the first update was preserved
+    final_game = load_game(game_id)
+
+    assert final_game["indicators"]["ECO"] == 63
+
+    print("Final ECO:", final_game["indicators"]["ECO"])
+    print("Concurrency protection: PASS")

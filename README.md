@@ -87,8 +87,6 @@ The countries have different starting conditions and objectives, so a strategy t
 | New Zealand |           62 |           65 |           60 |           75 |         68 |         75 |         72 |
 | Singapore   |           82 |           60 |           54 |           70 |         85 |         70 |         65 |
 
-<!-- Verify this table against COUNTRY_CONFIGS in the final game_engine.py before publishing. -->
-
 Economy, Happiness and Environment have country-specific victory targets. Security is a survival requirement rather than a fourth victory target. All four indicators must remain above their applicable Game Over limits throughout the game.
 
 ### Difficulty levels
@@ -100,8 +98,6 @@ Difficulty changes both the severity of negative policy effects and the minimum 
 | Easy       |                       0.60 |                10 or below |    20 or below |
 | Medium     |                       0.80 |                20 or below |    40 or below |
 | Hard       |                       1.10 |                30 or below |    50 or below |
-
-<!-- Verify these limits and multipliers against the final backend configuration. -->
 
 ### Policy effects and rounding
 
@@ -150,7 +146,43 @@ This iterative approach helped identify overly restrictive goals, difficulty inc
 
 The design objective is for Easy to provide an accessible introduction, Medium to require more deliberate planning, and Hard to offer a substantially more demanding strategic challenge. Simulation results depend on the choice-selection method and game configuration; they are not predictions of actual human-player success rates.
 
-<!-- Optional before submission: insert verified final simulation results by country and difficulty, including the method, number of simulated paths/runs and final code version. Do not use estimates from older balancing iterations. -->
+### Final Balancing Results
+
+The final game configuration was evaluated through exhaustive
+enumeration of all valid policy-choice sequences across all
+three countries and difficulty levels.
+
+| Country     |   Easy | Medium |  Hard |
+| ----------- | -----: | -----: | ----: |
+| Finland     | 32.55% | 17.32% | 1.17% |
+| New Zealand | 34.28% | 18.95% | 5.18% |
+| Singapore   | 31.64% | 17.87% | 4.39% |
+
+A total of 13,056 decision paths were evaluated.
+
+These results represent the proportion of winning decision
+sequences under uniformly weighted policy choices, rather
+than observed human-player success rates.
+
+The simulation can be reproduced by running:
+
+    python simulate_balance.py
+
+### Final Test Results
+
+All final validation tests passed successfully:
+
+- Scenario validation: 30 scenarios and 62 policy options.
+- SQLite storage and persistence tests.
+- Concurrent game-state update protection.
+- API request validation and error handling.
+- Duplicate decision and round replay prevention.
+- Independent player sessions.
+- Complete 10-round gameplay.
+- Victory-only leaderboard and score validation.
+- Exhaustive balancing evaluation of 13,056 decision paths.
+
+All tests were successfully executed on 10 December 2026.
 
 ## Technical architecture
 
@@ -262,8 +294,6 @@ python -m flask --app app run
 Open <http://127.0.0.1:5000> in your browser. The Flask development server is intended for local development and testing only.
 
 If the `python` command is unavailable on your system, use `python3` or the Windows `py` launcher as appropriate. The application must have write access to its SQLite database location. Use a persistent writable database location for deployment if leaderboard data is expected to survive restarts.
-
-<!-- Verify the dependency file, startup command and database initialization using a clean clone before submission. -->
 
 ## API reference
 

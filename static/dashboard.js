@@ -55,8 +55,7 @@ function updateCountry(game, result) {
     return key;
 }
 
-// Read targets if the backend exposes them. Never invent SG/NZ targets.
-// Finland fallback preserves values in the originally uploaded dashboard.
+// Read targets if the backend exposes them; otherwise use the current game rules.
 function findGoal(source, code) {
     if (!source || typeof source !== "object") return null;
     const aliases = { ECO: ["ECO", "eco", "economy"],
@@ -88,11 +87,13 @@ function getGoals(game, result, country) {
         }
     }
 
-    // Only fall back to Finland's previously displayed numbers.
-    // Update these if the backend's current Finland rules differ.
-    const fallback = country === "finland"
-        ? { ECO: 70, HAP: 80, ENV: 75 }
-        : {};
+    // Display-only fallback, synchronized with COUNTRY_CONFIGS in game_engine.py.
+    const goalsByCountry = {
+        finland: { ECO: 70, HAP: 80, ENV: 75 },
+        newzealand: { ECO: 68, HAP: 75, ENV: 72 },
+        singapore: { ECO: 85, HAP: 70, ENV: 65 }
+    };
+    const fallback = goalsByCountry[country] || {};
     return { ...fallback, ...fromApi };
 }
 
@@ -202,6 +203,10 @@ async function loadDashboard() {
         }
 
         const game = result.game;
+        if (game.status !== "playing") {
+            window.location.replace("/results");
+            return;
+        }
         const stats = game.indicators;
         const rules = difficultyRules[game.difficulty];
         const country = updateCountry(game, result);

@@ -1,30 +1,36 @@
 from game_engine import new_game
 from game_storage import init_db, save_game, load_game, update_game
 
-init_db()
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import game_storage
 
-game = new_game("medium")
+with TemporaryDirectory() as directory:
+    game_storage.DB_PATH = Path(directory) / "test_game.db"
+    init_db()
 
-game_id = save_game(game)
+    game = new_game("medium")
 
-print("Game ID:", game_id)
+    game_id = save_game(game)
 
-loaded_game = load_game(game_id)
+    print("Game ID:", game_id)
 
-print("Loaded game:", loaded_game)
+    loaded_game = load_game(game_id)
 
-assert loaded_game == game
+    print("Loaded game:", loaded_game)
 
-print("Storage test: PASS")
+    assert loaded_game == game
 
-# Test updating an existing game
+    print("Storage test: PASS")
 
-loaded_game["indicators"]["ECO"] = 63
+    # Test updating an existing game
 
-update_game(game_id, loaded_game)
+    loaded_game["indicators"]["ECO"] = 63
 
-updated_game = load_game(game_id)
+    update_game(game_id, loaded_game)
 
-assert updated_game["indicators"]["ECO"] == 63
+    updated_game = load_game(game_id)
 
-print("Update game test: PASS")
+    assert updated_game["indicators"]["ECO"] == 63
+
+    print("Update game test: PASS")

@@ -51,14 +51,8 @@ function createIcon(code) {
   icon.alt = "";
   icon.width = 32;
   icon.height = 32;
-  icon.addEventListener("error", () => {
-    if (icon.getAttribute("src") === `${path}.webp`) {
-      icon.src = `${path}.png`;
-    } else {
-      icon.hidden = true;
-    }
-  });
-  icon.src = `${path}.webp`;
+  icon.addEventListener("error", () => { icon.hidden = true; });
+  icon.src = `${path}.png`;
   return icon;
 }
 
