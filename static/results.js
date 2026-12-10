@@ -22,14 +22,14 @@ const limits = {
 };
 
 const countries = {
-  finland: { name: "Finland", flag: "🇫🇮", image: "finland-bg.webp" },
-  newzealand: { name: "New Zealand", flag: "🇳🇿", image: "newzealand-bg.webp" },
-  singapore: { name: "Singapore", flag: "🇸🇬", image: "singapore-bg.webp" },
+  finland: { name: "Finland", flag: "fi", image: "finland-bg.webp" },
+  newzealand: { name: "New Zealand", flag: "nz", image: "newzealand-bg.webp" },
+  singapore: { name: "Singapore", flag: "sg", image: "singapore-bg.webp" },
 };
 
 function renderCountry(country, difficulty) {
   const info = countries[country];
-  document.getElementById("country-flag").textContent = info.flag;
+  document.getElementById("country-flag").src = `/static/images/flags/${info.flag}.svg`;
   document.getElementById("country-name").textContent = info.name;
   const label = document.getElementById("difficulty-display");
   label.textContent = difficulty.toUpperCase();

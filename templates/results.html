@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='results.css') }}" />
     <script src="{{ url_for('static', filename='transition.js') }}" defer></script>
     <script src="{{ url_for('static', filename='results.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='flags.css') }}" />
   </head>
 
   <body class="results-page">
@@ -23,7 +24,7 @@
       <header class="results-header">
         <div class="results-hud" id="results-hud" hidden>
           <div class="results-country">
-            <span id="country-flag" aria-hidden="true"></span>
+            <img id="country-flag" class="country-flag-image" alt="" />
             <span id="country-name"></span>
           </div>
           <span id="difficulty-display"></span>

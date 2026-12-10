@@ -28,6 +28,7 @@
       src="{{ url_for('static', filename='highscores.js') }}"
       defer
     ></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='flags.css') }}" />
   </head>
 
   <body>
@@ -44,15 +45,15 @@
             <div class="filter-options nation-options">
               <label class="filter-option">
                 <input type="radio" name="country" value="finland" checked />
-                <span class="filter-card"><span class="nation-flag" aria-hidden="true">🇫🇮</span>Finland</span>
+                <span class="filter-card"><span class="nation-flag" aria-hidden="true"><img class="country-flag-image" src="{{ url_for('static', filename='images/flags/fi.svg') }}" alt="" /></span>Finland</span>
               </label>
               <label class="filter-option">
                 <input type="radio" name="country" value="newzealand" />
-                <span class="filter-card"><span class="nation-flag" aria-hidden="true">🇳🇿</span>New Zealand</span>
+                <span class="filter-card"><span class="nation-flag" aria-hidden="true"><img class="country-flag-image" src="{{ url_for('static', filename='images/flags/nz.svg') }}" alt="" /></span>New Zealand</span>
               </label>
               <label class="filter-option">
                 <input type="radio" name="country" value="singapore" />
-                <span class="filter-card"><span class="nation-flag" aria-hidden="true">🇸🇬</span>Singapore</span>
+                <span class="filter-card"><span class="nation-flag" aria-hidden="true"><img class="country-flag-image" src="{{ url_for('static', filename='images/flags/sg.svg') }}" alt="" /></span>Singapore</span>
               </label>
             </div>
           </fieldset>

@@ -1,0 +1,21 @@
+.country-flag-image {
+    display: block;
+    width: auto;
+    height: 18px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+}
+/* Refine country flag appearance */
+.country-card .flag img {
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+.country-card .country-flag-image { height: 32px; }
+.nation-flag .country-flag-image { height: 24px; }
+@media (max-width: 420px) {
+    .nation-flag .country-flag-image { height: 20px; }
+    #country-flag.country-flag-image { height: 16px; }
+}
+}

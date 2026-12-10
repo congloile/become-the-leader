@@ -28,6 +28,7 @@
       src="{{ url_for('static', filename='decision.js') }}"
       defer
     ></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='flags.css') }}" />
   </head>
 
   <body>
@@ -37,7 +38,7 @@
       <header class="decision-header">
         <div class="game-hud">
           <div class="hud-country">
-            <span id="country-flag">🇫🇮</span>
+            <img class="country-flag-image" id="country-flag" src="{{ url_for('static', filename='images/flags/fi.svg') }}" alt="" />
             <span id="country-name">Finland</span>
           </div>
 

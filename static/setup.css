@@ -134,7 +134,7 @@ body.setup-page {
 }
 
 .country-card[data-country="singapore"] {
-    --country-image: url("images/singapore_scenario_bg.webp");
+    --country-image: url("images/singapore-bg.webp");
 }
 
 /* The image is blurred, not the flag, text or border. */

@@ -373,15 +373,15 @@ async function loadDecision() {
     const countryInfo = {
       finland: {
         name: "Finland",
-        flag: "🇫🇮",
+        flag: "fi",
       },
       newzealand: {
         name: "New Zealand",
-        flag: "🇳🇿",
+        flag: "nz",
       },
       singapore: {
         name: "Singapore",
-        flag: "🇸🇬",
+        flag: "sg",
       },
     };
 
@@ -391,8 +391,7 @@ async function loadDecision() {
       document.getElementById("country-name").textContent =
         selectedCountry.name;
 
-      document.getElementById("country-flag").textContent =
-        selectedCountry.flag;
+      document.getElementById("country-flag").src = `/static/images/flags/${selectedCountry.flag}.svg`;
     }
 
     if (game.status !== "playing") {

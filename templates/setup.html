@@ -24,6 +24,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="{{ url_for('static', filename='flags.css') }}" />
   </head>
 
   <body class="setup-page">
@@ -55,19 +56,19 @@
 
           <div class="country-grid">
             <div class="country-card selected" data-country="finland">
-              <span class="flag">🇫🇮</span>
+              <span class="flag"><img class="country-flag-image" src="{{ url_for('static', filename='images/flags/fi.svg') }}" alt="" /></span>
               <h3>Finland</h3>
               <p>The Welfare State</p>
             </div>
 
             <div class="country-card" data-country="newzealand">
-              <span class="flag">🇳🇿</span>
+              <span class="flag"><img class="country-flag-image" src="{{ url_for('static', filename='images/flags/nz.svg') }}" alt="" /></span>
               <h3>New Zealand</h3>
               <p>The Nature Nation</p>
             </div>
 
             <div class="country-card" data-country="singapore">
-              <span class="flag">🇸🇬</span>
+              <span class="flag"><img class="country-flag-image" src="{{ url_for('static', filename='images/flags/sg.svg') }}" alt="" /></span>
               <h3>Singapore</h3>
               <p>Economic Powerhouse</p>
             </div>
