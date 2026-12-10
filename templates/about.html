@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="game-page-transition">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,6 +19,7 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='about.css') }}"
     />
+    <script src="{{ url_for('static', filename='transition.js') }}" defer></script>
   </head>
 
   <body>
@@ -118,7 +119,7 @@
       </section>
 
       <nav class="about-actions" aria-label="Page navigation">
-        <a class="about-menu-button" href="/">Back to Main Menu</a>
+        <a class="about-menu-button" href="{{ url_for('home') }}">Back to Main Menu</a>
       </nav>
     </main>
   </body>

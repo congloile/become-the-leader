@@ -87,16 +87,16 @@
 /* Difficulty levels and game outcomes */
 .how-to-play-panel .difficulty-easy,
 .how-to-play-panel .status-victory {
-    color: #7edba1;
+    color: #81c995;
 }
 
 .how-to-play-panel .difficulty-medium {
-    color: #f5d38b;
+    color: #eac36d;
 }
 
 .how-to-play-panel .difficulty-hard,
 .how-to-play-panel .status-defeat {
-    color: #ff9999;
+    color: #f08d95;
 }
 
 /* National indicators */
@@ -216,4 +216,20 @@
     .how-to-play-start-button {
         width: 100%;
     }
+}
+
+/* Match the indicator colours used throughout the game. */
+.indicator-list .indicator-eco dt { color: #ffce65; }
+.indicator-list .indicator-hap dt { color: #e8a4b8; }
+.indicator-list .indicator-env dt { color: #81c995; }
+.indicator-list .indicator-sec dt { color: #91bce8; }
+
+.how-to-play-menu-button:active,
+.how-to-play-start-button:active { scale: 0.98; }
+
+@media (prefers-reduced-motion: reduce) {
+    .how-to-play-menu-button,
+    .how-to-play-start-button { transition: none; }
+    .how-to-play-menu-button:active,
+    .how-to-play-start-button:active { scale: 1; }
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="game-page-transition">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,6 +19,7 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='how_to_play.css') }}"
     />
+    <script src="{{ url_for('static', filename='transition.js') }}" defer></script>
   </head>
 
   <body>
@@ -55,7 +56,7 @@
           from 0 to 100.
         </p>
         <dl class="indicator-list">
-          <div>
+          <div class="indicator-eco">
             <dt>
               <img
                 class="indicator-icon"
@@ -68,7 +69,20 @@
             </dt>
             <dd>Economic growth, employment and financial stability.</dd>
           </div>
-          <div>
+          <div class="indicator-hap">
+            <dt>
+              <img
+                class="indicator-icon"
+                src="{{ url_for('static', filename='images/icons/ico_hap.png') }}"
+                alt=""
+                width="48"
+                height="48"
+              />
+              Happiness (HAP)
+            </dt>
+            <dd>People's well-being, quality of life and satisfaction.</dd>
+          </div>
+          <div class="indicator-env">
             <dt>
               <img
                 class="indicator-icon"
@@ -83,20 +97,7 @@
               Environmental quality, natural resources and sustainability.
             </dd>
           </div>
-          <div>
-            <dt>
-              <img
-                class="indicator-icon"
-                src="{{ url_for('static', filename='images/icons/ico_hap.png') }}"
-                alt=""
-                width="48"
-                height="48"
-              />
-              Happiness (HAP)
-            </dt>
-            <dd>People's well-being, quality of life and satisfaction.</dd>
-          </div>
-          <div>
+          <div class="indicator-sec">
             <dt>
               <img
                 class="indicator-icon"
@@ -153,8 +154,9 @@
           </li>
         </ul>
         <p>
-          Pay attention to the security requirement for your selected
-          difficulty.
+          Difficulty affects negative policy effects and the Game Over limits.
+          Positive effects remain unchanged. Review the applicable limits and
+          victory targets on the Player Setup and Policy Decision screens.
         </p>
       </section>
 
@@ -162,17 +164,25 @@
         <h2 id="victory-heading">5. Victory and Defeat</h2>
         <p>
           <strong class="status-victory">Victory:</strong> Complete all ten
-          rounds and meet your nation's victory goals, including the applicable
-          security requirement.
+          rounds, meet your nation's Economy, Happiness and Environment targets,
+          and keep all four indicators above their applicable Game Over limits.
         </p>
         <p>
-          <strong class="status-defeat">Defeat:</strong> The game ends if any
-          national indicator reaches zero. You also lose if you finish the ten
-          rounds without meeting the required victory conditions.
+          <strong class="status-defeat">Defeat:</strong> Complete all ten rounds
+          without reaching a Game Over limit, but fail to meet at least one
+          victory target.
+        </p>
+        <p>
+          <strong class="status-defeat">Game Over:</strong> The game ends when any
+          indicator reaches or falls below its applicable Game Over limit. These
+          limits depend on difficulty and the applicable security requirement;
+          an indicator does not need to reach zero.
         </p>
         <p>
           The results screen shows your final indicators and whether you
-          achieved your goals.
+          achieved your goals. If you win, your final score is the sum of all four
+          indicators and is eligible for the Top 10 Leaderboard for your country
+          and difficulty.
         </p>
       </section>
 
@@ -194,8 +204,8 @@
       </section>
 
       <nav class="how-to-play-actions" aria-label="Page navigation">
-        <a class="how-to-play-menu-button" href="/">Back to Main Menu</a>
-        <a class="how-to-play-start-button" href="/setup">New Game</a>
+        <a class="how-to-play-menu-button" href="{{ url_for('home') }}">Back to Main Menu</a>
+        <a class="how-to-play-start-button" href="{{ url_for('setup_page') }}">New Game</a>
       </nav>
     </main>
   </body>

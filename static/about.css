@@ -94,9 +94,9 @@
 .about-menu-button {
     display: inline-block;
     padding: 15px 30px;
-    background: #e9bd63;
-    color: #142032;
-    border: 1px solid #e9bd63;
+    background: #42566e;
+    color: #ffffff;
+    border: 1px solid #42566e;
     border-radius: 8px;
     font-size: 16px;
     font-weight: 600;
@@ -106,8 +106,8 @@
 }
 
 .about-menu-button:hover {
-    background: #142032;
-    color: #e9bd63;
+    background: transparent;
+    color: #a9bdd3;
 }
 
 .about-menu-button:focus-visible {
@@ -134,4 +134,11 @@
     .about-menu-button {
         width: 100%;
     }
+}
+
+.about-menu-button:active { scale: 0.98; }
+
+@media (prefers-reduced-motion: reduce) {
+    .about-menu-button { transition: none; }
+    .about-menu-button:active { scale: 1; }
 }
