@@ -126,11 +126,11 @@ body.setup-page {
 }
 
 .country-card[data-country="finland"] {
-    --country-image: url("images/finland-bg.jpg");
+    --country-image: url("images/finland-bg.webp");
 }
 
 .country-card[data-country="newzealand"] {
-    --country-image: url("images/newzealand-bg.jpg");
+    --country-image: url("images/newzealand-bg.webp");
 }
 
 .country-card[data-country="singapore"] {

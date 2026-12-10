@@ -767,7 +767,7 @@ body::before {
             rgba(12, 23, 38, 0.55)
         ),
         var(--country-background,
-            url("/static/images/finland-bg.jpg"));
+            url("/static/images/finland-bg.webp"));
 
     background-position: center;
     background-size: cover;
