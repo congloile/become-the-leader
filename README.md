@@ -8,9 +8,14 @@ The game is designed for players aged 12 and above who are interested in politic
 
 ## Live Demo
 
-**Play online:** [Become the Leader](https://)
+**Play online:** [Become the Leader](https://become-the-leader.onrender.com)
 
-The game is accessible directly through a web browser without requiring any local installation.
+The game is accessible directly through a web browser without
+requiring any local installation.
+
+> Note: The application is hosted on Render's free tier.
+> The first request after a period of inactivity may take
+> approximately one minute.
 
 ## Table of contents
 
